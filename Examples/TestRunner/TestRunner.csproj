@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Обход S6 (library-known-issues): в песочнице testhost падает с Win32Exception 5.
+       Тестовые проекты при этом остаются обычными xUnit 2 + Microsoft.NET.Test.Sdk —
+       dotnet test в CI продолжит работать. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <NoWarn>$(NoWarn);QG613;QG612</NoWarn>
+  </PropertyGroup>
+
+  <!-- Раннер находит xunit.console.dll в кэше NuGet по deps.json тестовой сборки,
+       поэтому сам ни от чего не зависит. -->
+
+</Project>
