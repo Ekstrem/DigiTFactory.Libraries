@@ -12,7 +12,7 @@ namespace DigiTFactory.Libraries.Analyzers.Domain
     {
         public const string DiagnosticId = "QG016";
 
-        private static readonly DiagnosticDescriptor Rule = new DiagnosticDescriptor(
+        private static readonly DiagnosticDescriptor Rule = RuleDescriptor.Create(
             DiagnosticId,
             "Инвариант через framework-интерфейс",
             "Тип '{0}' (имя *Validator/*Assertion) должен реализовать IBusinessOperationValidator/IBusinessOperationAssertion/IBusinessOperationSpecification",

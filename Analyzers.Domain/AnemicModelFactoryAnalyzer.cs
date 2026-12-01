@@ -12,7 +12,7 @@ namespace DigiTFactory.Libraries.Analyzers.Domain
     {
         public const string DiagnosticId = "QG012";
 
-        private static readonly DiagnosticDescriptor Rule = new DiagnosticDescriptor(
+        private static readonly DiagnosticDescriptor Rule = RuleDescriptor.Create(
             DiagnosticId,
             "Начальное состояние через фабрику Create(Guid)",
             "Тип '{0}' должен иметь статическую фабрику Create/CreateInstance(Guid id) для начального (пустого) состояния агрегата",

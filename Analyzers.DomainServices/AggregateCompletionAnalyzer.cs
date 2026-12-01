@@ -16,7 +16,7 @@ namespace DigiTFactory.Libraries.Analyzers.DomainServices
     {
         public const string DiagnosticId = "QG110";
 
-        private static readonly DiagnosticDescriptor Rule = new DiagnosticDescriptor(
+        private static readonly DiagnosticDescriptor Rule = RuleDescriptor.Create(
             DiagnosticId,
             "Команда не дожидается доставки события",
             "Используй IAggregateProviderWithCompletion.GetAggregateWithCompletionAsync + await completion вместо GetAggregateAsync (QG-110): агрегат остаётся синхронным, а команда дожидается долговечной записи события в шину",

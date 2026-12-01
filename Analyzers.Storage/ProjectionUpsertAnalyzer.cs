@@ -13,7 +13,7 @@ namespace DigiTFactory.Libraries.Analyzers.Storage
     {
         public const string DiagnosticId = "QG306";
 
-        private static readonly DiagnosticDescriptor Rule = new DiagnosticDescriptor(
+        private static readonly DiagnosticDescriptor Rule = RuleDescriptor.Create(
             DiagnosticId,
             "Проекция пишет через IReadModelStore.UpsertAsync",
             "Проекция '{0}' должна писать через IReadModelStore.UpsertAsync (читает IReadRepository.GetByIdAsync), а не в обход платформенного read-стора",

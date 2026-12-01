@@ -12,7 +12,7 @@ namespace DigiTFactory.Libraries.Analyzers.Storage
     {
         public const string DiagnosticId = "QG302";
 
-        private static readonly DiagnosticDescriptor Rule = new DiagnosticDescriptor(
+        private static readonly DiagnosticDescriptor Rule = RuleDescriptor.Create(
             DiagnosticId,
             "Read Store — библиотечный",
             "Тип '{0}' — кастомный read-репозиторий; используй библиотечный AddReadStorePostgres + IReadModelStore/IReadRepository",

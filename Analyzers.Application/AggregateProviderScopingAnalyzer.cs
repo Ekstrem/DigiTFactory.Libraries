@@ -12,7 +12,7 @@ namespace DigiTFactory.Libraries.Analyzers.Application
     {
         public const string DiagnosticId = "QG211";
 
-        private static readonly DiagnosticDescriptor Rule = new DiagnosticDescriptor(
+        private static readonly DiagnosticDescriptor Rule = RuleDescriptor.Create(
             DiagnosticId,
             "IAggregateProvider — только в ICommandHandler",
             "Тип '{0}' инжектит IAggregateProvider, но не реализует ICommandHandler — провайдер агрегата доступен только командным хендлерам",

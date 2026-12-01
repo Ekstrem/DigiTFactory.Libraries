@@ -12,7 +12,7 @@ namespace DigiTFactory.Libraries.Analyzers.DomainServices
     {
         public const string DiagnosticId = "QG109";
 
-        private static readonly DiagnosticDescriptor Rule = new DiagnosticDescriptor(
+        private static readonly DiagnosticDescriptor Rule = RuleDescriptor.Create(
             DiagnosticId,
             "Конструктор провайдера — только библиотечные зависимости",
             "AggregateProvider должен инжектить IAnemicModelRepository/IEventStoreRepository (библиотечные) через конструктор, а не кастомные CommandDbContext/*Repository",

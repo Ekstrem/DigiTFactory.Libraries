@@ -12,7 +12,7 @@ namespace DigiTFactory.Libraries.Analyzers.Resilience
     {
         public const string DiagnosticId = "QG614";
 
-        private static readonly DiagnosticDescriptor Rule = new DiagnosticDescriptor(
+        private static readonly DiagnosticDescriptor Rule = RuleDescriptor.Create(
             DiagnosticId,
             "Health-checks обязательны",
             "ASP.NET-приложение должно регистрировать AddHealthChecks и мапить MapHealthChecks/UseHealthChecks (QG-614)",

@@ -13,11 +13,37 @@ on:
       - 'Analyzers.Application/**'
       - 'Analyzers.Resilience/**'
       - 'Analyzers.Testing/**'
+      - 'Examples/Analyzers.Tests/**'
+      - .github/workflows/analyzers.yml
+  pull_request:
+    paths:
+      - 'Analyzers/**'
+      - 'Analyzers.Domain/**'
+      - 'Analyzers.DomainServices/**'
+      - 'Analyzers.CrossCutting/**'
+      - 'Analyzers.Storage/**'
+      - 'Analyzers.Application/**'
+      - 'Analyzers.Resilience/**'
+      - 'Analyzers.Testing/**'
+      - 'Examples/Analyzers.Tests/**'
       - .github/workflows/analyzers.yml
   workflow_dispatch:
 
 jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: 8.0.x
+    - name: Analyzer regression tests
+      run: dotnet test Examples/Analyzers.Tests/DigiTFactory.Libraries.Analyzers.Tests.csproj --configuration Release
+
   build:
+    needs: test
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
 
     permissions:

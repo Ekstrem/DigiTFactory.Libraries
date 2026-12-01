@@ -13,7 +13,7 @@ namespace DigiTFactory.Libraries.Analyzers.Resilience
     {
         public const string DiagnosticId = "QG613";
 
-        private static readonly DiagnosticDescriptor Rule = new DiagnosticDescriptor(
+        private static readonly DiagnosticDescriptor Rule = RuleDescriptor.Create(
             DiagnosticId,
             "Самописный retry запрещён",
             "Самописный цикл повторных попыток с Sleep/Delay запрещён — используй Polly (QG-613)",

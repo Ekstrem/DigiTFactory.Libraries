@@ -12,7 +12,7 @@ namespace DigiTFactory.Libraries.Analyzers.Application
     {
         public const string DiagnosticId = "QG204";
 
-        private static readonly DiagnosticDescriptor Rule = new DiagnosticDescriptor(
+        private static readonly DiagnosticDescriptor Rule = RuleDescriptor.Create(
             DiagnosticId,
             "IQueryHandler читает только Read-репозиторий",
             "IQueryHandler '{0}' должен читать через IReadRepository/IQueryableReadRepository, а не кастомный I{Context}QueryRepository/Event Store",

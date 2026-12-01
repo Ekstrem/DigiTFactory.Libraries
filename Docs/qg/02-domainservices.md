@@ -2,14 +2,64 @@
 
 | ID | Правило | Проверка | Север. | Источник | Статус |
 |---|---|---|---|---|---|
-| QG-101 | `AggregateProvider` загружает агрегат и **декорирует** его `Notifier` | grep `PipeTo(Aggregate.Create` + `PipeNotifierToContract` | 🔴 | статья 7 |  |
-| QG-102 | При промахе провайдер собирает агрегат из `DefaultAnemicModel` (пустой модели) | grep `?? DefaultAnemicModel.Create` | 🔴 | статья 7 |  |
-| QG-103 | `Notifier` — декоратор бизнес-методов: реализует интерфейс агрегата (`I{Context}Aggregate`/`IAggregate<T>`) и `IObservable<AggregateResult<...>>`, реактивно рассылает результат подписчикам | анализатор QG103 | 🔴 | статья 7 | применён |
-| QG-104 | `BusAdapter` **только публикует** (`IEventBus.Publish`); сохранение события — в отдельном подписчике шины (`*EventStoreHandler`), а не в `BusAdapter` | grep `SaveEventAsync` в BusAdapter (должно отсутствовать) + `Publish` (должно быть) | 🔴 | статья 7 + ceqrs-data-flows | применён |
-| QG-105 | `RegisterDependencies` (Autofac) регистрирует провайдера и наблюдателя | grep `RegisterType<.*Provider` + `IObserver<AggregateResult` | 🔴 | skill |  |
-| QG-106 | Нет **самодельных** реализаций `IEventBus`/`IAnemicModelRepository`/`IReadRepository` | grep `class .* : IEventBus` / `: IAnemicModelRepository` → fail | 🔴 | принцип #6 | применён |
-| QG-107 | DomainServices зависит только от Domain + InternalContracts (не Api/Application/Storage) | csproj: нет этих ссылок | 🔴 | skill (граф) |  |
-| QG-108 | Нет «мёртвого» кода (невызываемые `SaveEventAsync`, `DomainCommandExecutor`, MassTransit-обёртки) | grep `NotImplementedException` / вызов не найден | 🟠 | отклонение Chat |  |
-| QG-109 | `AggregateProvider` инжектит в конструктор только библиотечные зависимости (`IAnemicModelRepository`, `IEventBus`), не кастомные (`CommandDbContext`/`*Repository`) | grep `IAnemicModelRepository` в ctor + нет `CommandDbContext` | 🔴 | статья 7 | применён |
-| QG-110 | Команда изменяет агрегат через `IAggregateProviderWithCompletion.GetAggregateWithCompletionAsync` + `await completion` (TCS-мост, долговечная доставка), а не через `GetAggregateAsync` без ожидания | анализатор QG110 (grep `GetAggregateAsync` вне Tests) | 🟠 | статья 7 + SeedWorks 0.7.0 | применён |
-| QG-111 | Durable publish: `*EventStoreHandler` реализует `IAsyncDomainEventHandler<T>` и его `HandleAsync` ожидается до возврата `PublishAsync` (InMemoryEventBus await durable handlers); `completion` завершается только после durable-записи | `InMemoryEventBus` await `HandleAsync` + regression `*EventStoreDurableTests` | 🔴 | BE-145/148 + EventBus.InMemory 0.2.0 | применён |
+| <a id="qg-101"></a>QG-101 | `AggregateProvider` загружает агрегат и **декорирует** его `Notifier` | grep `PipeTo(Aggregate.Create` + `PipeNotifierToContract` | 🔴 | статья 7 |  |
+| <a id="qg-102"></a>QG-102 | При промахе провайдер собирает агрегат из `DefaultAnemicModel` | grep `?? DefaultAnemicModel.Create` | 🔴 | статья 7 |  |
+| <a id="qg-103"></a>QG-103 | `Notifier` — декоратор бизнес-методов: реализует интерфейс агрегата и `IObservable<AggregateResult<...>>` | анализатор QG103 | 🔴 | статья 7 | применён |
+| <a id="qg-104"></a>QG-104 | `BusAdapter` **только публикует**; сохранение — в отдельном `*EventStoreHandler` | анализатор QG104 | 🔴 | статья 7 + ceqrs-data-flows | применён |
+| <a id="qg-105"></a>QG-105 | `RegisterDependencies` регистрирует провайдер и наблюдателя | grep `RegisterType<.*Provider` + `IObserver<AggregateResult` | 🔴 | skill |  |
+| <a id="qg-106"></a>QG-106 | Нет самодельных реализаций `IEventBus`/`IAnemicModelRepository`/`IReadRepository` | анализатор QG106 | 🔴 | принцип #6 | применён |
+| <a id="qg-107"></a>QG-107 | DomainServices зависит только от Domain + InternalContracts | csproj: нет ссылок Api/Application/Storage | 🔴 | skill |  |
+| <a id="qg-108"></a>QG-108 | Нет мёртвого кода и невызываемых инфраструктурных обёрток | grep + граф вызовов | 🟠 | отклонение Chat |  |
+| <a id="qg-109"></a>QG-109 | `AggregateProvider` инжектит только библиотечные зависимости | анализатор QG109 | 🔴 | статья 7 | применён |
+| <a id="qg-110"></a>QG-110 | Команда использует `GetAggregateWithCompletionAsync` + `await completion` | анализатор QG110 | 🟠 | SeedWorks 0.7.0 | применён |
+| <a id="qg-111"></a>QG-111 | Durable publish: `HandleAsync` ожидается до возврата `PublishAsync`, `completion` завершается после durable-записи | анализатор + regression | 🔴 | BE-145/148 | применён |
+| <a id="qg-112"></a>QG-112 | В событийный конвейер допускается только `IPublishableAggregateResult`; `Success`/`WithWarnings` публикуемы, `Exception` — нет; cast/reflection для обхода запрещены | анализатор QG112 + типы публикации | 🔴 | владелец + @DR 2026-12-01 | целевой API |
+
+### Как надо: BusAdapter
+
+```csharp
+public async Task PublishAsync(IDomainEvent<IChat> domainEvent)
+{
+    await _eventBus.PublishAsync(domainEvent);
+}
+```
+
+Сохранение выполняет отдельный durable-подписчик:
+
+```csharp
+public sealed class ChatEventStoreHandler : IAsyncDomainEventHandler<IChat>
+{
+    public async Task HandleAsync(IDomainEvent<IChat> domainEvent)
+    {
+        await _store.SaveEventAsync(ToEntry(domainEvent));
+    }
+}
+```
+
+### Как надо: публикуемый результат
+
+Целевой типовой контракт:
+
+```csharp
+public interface IPublishableAggregateResult<TBC, TModel>
+{
+    IDomainEvent<TBC> Event { get; }
+}
+```
+
+`AggregateResultSuccess` и `AggregateResultWithWarnings` реализуют его; `AggregateResultException` — нет. Публикация принимает только `IPublishableAggregateResult`, поэтому failed result нельзя передать в событийный конвейер без намеренного обхода типов.
+
+### Как не надо
+
+```csharp
+if (result.Result == DomainOperationResultEnum.Exception)
+    await bus.PublishAsync(result.Event); // QG-112: failed result не публикуется
+```
+
+```csharp
+public void OnNext(IDomainEvent<IChat> domainEvent)
+{
+    _store.SaveEventAsync(ToEntry(domainEvent)); // QG-104: сохранение не в BusAdapter
+    _eventBus.Publish(domainEvent);
+}
+```

@@ -12,7 +12,7 @@ namespace DigiTFactory.Libraries.Analyzers.Domain
     {
         public const string DiagnosticId = "QG007";
 
-        private static readonly DiagnosticDescriptor Rule = new DiagnosticDescriptor(
+        private static readonly DiagnosticDescriptor Rule = RuleDescriptor.Create(
             DiagnosticId,
             "Бизнес-метод возвращает AggregateResult",
             "Метод '{0}.{1}' не возвращает AggregateResult — бизнес-метод агрегата должен возвращать AggregateResult<TBC, TAM>",

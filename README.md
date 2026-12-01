@@ -47,13 +47,13 @@
 
 | Пакет | Версия | Правила |
 |-------|--------|---------|
-| `DigiTFactory.Libraries.Analyzers.Domain` | 0.6.2 | QG-001..022 |
-| `DigiTFactory.Libraries.Analyzers.DomainServices` | 0.6.3 | QG-101..110 |
-| `DigiTFactory.Libraries.Analyzers.Application` | 0.2.0 | QG-201..213 |
-| `DigiTFactory.Libraries.Analyzers.Storage` | 0.2.0 | QG-301..311 |
-| `DigiTFactory.Libraries.Analyzers.CrossCutting` | 0.4.1 | QG-602/603 |
-| `DigiTFactory.Libraries.Analyzers.Resilience` | 0.1.1 | QG-609..614 |
-| `DigiTFactory.Libraries.Analyzers.Testing` | 0.3.0 | QG-701..707 |
+| `DigiTFactory.Libraries.Analyzers.Domain` | 0.7.0 | QG-001..020, QG-024 |
+| `DigiTFactory.Libraries.Analyzers.DomainServices` | 0.6.4 | QG-101..110 |
+| `DigiTFactory.Libraries.Analyzers.Application` | 0.2.1 | QG-201..213 |
+| `DigiTFactory.Libraries.Analyzers.Storage` | 0.2.1 | QG-301..311 |
+| `DigiTFactory.Libraries.Analyzers.CrossCutting` | 0.4.2 | QG-602/603 |
+| `DigiTFactory.Libraries.Analyzers.Resilience` | 0.1.2 | QG-609..614 |
+| `DigiTFactory.Libraries.Analyzers.Testing` | 0.3.1 | QG-701..707 |
 
 ### Отказоустойчивость и тестирование
 

@@ -12,7 +12,7 @@ namespace DigiTFactory.Libraries.Analyzers.Domain
     {
         public const string DiagnosticId = "QG014";
 
-        private static readonly DiagnosticDescriptor Rule = new DiagnosticDescriptor(
+        private static readonly DiagnosticDescriptor Rule = RuleDescriptor.Create(
             DiagnosticId,
             "VO реализует IValueObject",
             "Тип '{0}' (имя *ValueObject/*Value) должен реализовать IValueObject",

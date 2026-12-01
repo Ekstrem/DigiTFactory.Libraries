@@ -16,7 +16,7 @@ namespace DigiTFactory.Libraries.Analyzers.Testing
     {
         public const string DiagnosticId = "QG706";
 
-        private static readonly DiagnosticDescriptor Rule = new DiagnosticDescriptor(
+        private static readonly DiagnosticDescriptor Rule = RuleDescriptor.Create(
             DiagnosticId,
             "Нет self-hosted API suite",
             "Добавь в {0} self-hosted API suite на WebApplicationFactory: каждый command/query endpoint — happy + негатив (401/403/405/malformed), owner из token (QG-706)",

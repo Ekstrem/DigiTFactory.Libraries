@@ -13,7 +13,7 @@ namespace DigiTFactory.Libraries.Analyzers.Application
     {
         public const string DiagnosticId = "QG201";
 
-        private static readonly DiagnosticDescriptor Rule = new DiagnosticDescriptor(
+        private static readonly DiagnosticDescriptor Rule = RuleDescriptor.Create(
             DiagnosticId,
             "Команда/запрос реализует IRequest",
             "Тип '{0}' (имя *Command/*Query) должен реализовать MediatR IRequest<TResult>",

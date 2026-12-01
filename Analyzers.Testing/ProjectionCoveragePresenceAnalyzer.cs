@@ -16,7 +16,7 @@ namespace DigiTFactory.Libraries.Analyzers.Testing
     {
         public const string DiagnosticId = "QG707";
 
-        private static readonly DiagnosticDescriptor Rule = new DiagnosticDescriptor(
+        private static readonly DiagnosticDescriptor Rule = RuleDescriptor.Create(
             DiagnosticId,
             "Нет поведенческих проверок проекций",
             "Добавь в {0} вызовы ProjectionCoverage.VerifyRebuildEquivalence и VerifyIdempotency (QG-707): rebuild == incremental и повторная доставка не меняет MV",

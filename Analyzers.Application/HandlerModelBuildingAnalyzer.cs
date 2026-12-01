@@ -17,7 +17,7 @@ namespace DigiTFactory.Libraries.Analyzers.Application
     {
         public const string DiagnosticId = "QG213";
 
-        private static readonly DiagnosticDescriptor Rule = new DiagnosticDescriptor(
+        private static readonly DiagnosticDescriptor Rule = RuleDescriptor.Create(
             DiagnosticId,
             "Handler собирает доменную модель",
             "Handler не должен создавать AnemicModel/Root/State или вызывать доменный builder; новое состояние создаёт бизнес-метод агрегата (QG-213)",

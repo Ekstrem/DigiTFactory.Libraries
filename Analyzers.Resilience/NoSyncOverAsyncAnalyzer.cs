@@ -12,10 +12,10 @@ namespace DigiTFactory.Libraries.Analyzers.Resilience
     {
         public const string DiagnosticId = "QG612";
 
-        private static readonly DiagnosticDescriptor Rule = new DiagnosticDescriptor(
+        private static readonly DiagnosticDescriptor Rule = RuleDescriptor.Create(
             DiagnosticId,
             "sync-over-async запрещён",
-            "Синхронное ожидание асинхронной операции (.Result/.Wait()/.GetAwaiter().GetResult()) блокирует поток. Используйте await (QG-612)",
+            "Синхронное ожидание асинхронной операции (.Result/.Wait()/.GetAwaiter().GetResult()) блокирует поток; используйте await (QG-612)",
             "DigiTFactory",
             DiagnosticSeverity.Error,
             isEnabledByDefault: true);

@@ -13,10 +13,10 @@ namespace DigiTFactory.Libraries.Analyzers.Resilience
     {
         public const string DiagnosticId = "QG611";
 
-        private static readonly DiagnosticDescriptor Rule = new DiagnosticDescriptor(
+        private static readonly DiagnosticDescriptor Rule = RuleDescriptor.Create(
             DiagnosticId,
             "Политика отказоустойчивости обязательна",
-            "AddHttpClient должен добавлять политику отказоустойчивости (AddPolicyHandler/AddResilienceHandler). Используйте AddResilientHttpClient из DigiTFactory.Libraries.CrossCutting (QG-611)",
+            "AddHttpClient должен добавлять политику отказоустойчивости (AddPolicyHandler/AddResilienceHandler); используйте AddResilientHttpClient из DigiTFactory.Libraries.CrossCutting (QG-611)",
             "DigiTFactory",
             DiagnosticSeverity.Warning,
             isEnabledByDefault: true);

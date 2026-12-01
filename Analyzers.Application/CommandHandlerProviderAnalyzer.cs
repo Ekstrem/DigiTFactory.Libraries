@@ -13,7 +13,7 @@ namespace DigiTFactory.Libraries.Analyzers.Application
         public const string DiagnosticId = "QG210";
         public const string DiagnosticIdWarning = "QG210W";
 
-        private static readonly DiagnosticDescriptor RuleError = new DiagnosticDescriptor(
+        private static readonly DiagnosticDescriptor RuleError = RuleDescriptor.Create(
             DiagnosticId,
             "CommandHandler инжектит IAggregateProvider",
             "CommandHandler '{0}' должен инжектить IAggregateProvider в конструктор (или пометить [CommandHandlerNoAggregate])",
@@ -21,7 +21,7 @@ namespace DigiTFactory.Libraries.Analyzers.Application
             DiagnosticSeverity.Error,
             isEnabledByDefault: true);
 
-        private static readonly DiagnosticDescriptor RuleWarning = new DiagnosticDescriptor(
+        private static readonly DiagnosticDescriptor RuleWarning = RuleDescriptor.Create(
             DiagnosticIdWarning,
             "CommandHandler без агрегата",
             "CommandHandler '{0}' помечен [CommandHandlerNoAggregate] — без IAggregateProvider (осознанное исключение)",

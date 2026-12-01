@@ -12,7 +12,7 @@ namespace DigiTFactory.Libraries.Analyzers.Domain
     {
         public const string DiagnosticId = "QG011";
 
-        private static readonly DiagnosticDescriptor Rule = new DiagnosticDescriptor(
+        private static readonly DiagnosticDescriptor Rule = RuleDescriptor.Create(
             DiagnosticId,
             "Анемичная модель иммутабельна",
             "AnemicModel '{0}' имеет публичный setter '{1}' — анемичная модель должна быть иммутабельной (без сеттеров)",

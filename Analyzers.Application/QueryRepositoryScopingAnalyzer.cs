@@ -12,7 +12,7 @@ namespace DigiTFactory.Libraries.Analyzers.Application
     {
         public const string DiagnosticId = "QG212";
 
-        private static readonly DiagnosticDescriptor Rule = new DiagnosticDescriptor(
+        private static readonly DiagnosticDescriptor Rule = RuleDescriptor.Create(
             DiagnosticId,
             "IQueryRepository — только в IQueryHandler",
             "Тип '{0}' инжектит IQueryRepository/IReadRepository, но не реализует IQueryHandler — query-репозиторий доступен только запросным хендлерам",

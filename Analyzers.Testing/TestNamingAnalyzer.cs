@@ -17,7 +17,7 @@ namespace DigiTFactory.Libraries.Analyzers.Testing
     {
         public const string DiagnosticId = "QG701";
 
-        private static readonly DiagnosticDescriptor Rule = new DiagnosticDescriptor(
+        private static readonly DiagnosticDescriptor Rule = RuleDescriptor.Create(
             DiagnosticId,
             "Имя теста не по конвенции",
             "Имя теста должно быть Method_When_Should (минимум 2 подчёркивания), чтобы показывать бизнес-метод и сценарий (QG-701)",

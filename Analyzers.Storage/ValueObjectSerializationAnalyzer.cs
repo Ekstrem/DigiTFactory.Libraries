@@ -16,7 +16,7 @@ namespace DigiTFactory.Libraries.Analyzers.Storage
     {
         public const string DiagnosticId = "QG311";
 
-        private static readonly DiagnosticDescriptor Rule = new DiagnosticDescriptor(
+        private static readonly DiagnosticDescriptor Rule = RuleDescriptor.Create(
             DiagnosticId,
             "Сериализация VO не через фабрику",
             "Сериализуй Value Objects через ValueObjectSerializerFactory.Create + IValueObjectSerializer.Serialize, а не JsonSerializer.Serialize напрямую (QG-311): прямой вызов сериализует по интерфейсному типу и даёт {{}}",

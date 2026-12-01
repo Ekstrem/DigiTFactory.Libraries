@@ -13,7 +13,7 @@ namespace DigiTFactory.Libraries.Analyzers.DomainServices
     {
         public const string DiagnosticId = "QG105";
 
-        private static readonly DiagnosticDescriptor Rule = new DiagnosticDescriptor(
+        private static readonly DiagnosticDescriptor Rule = RuleDescriptor.Create(
             DiagnosticId,
             "RegisterDependencies регистрирует провайдера и наблюдателя",
             "RegisterDependencies должен регистрировать и провайдера (RegisterType<...Provider>), и наблюдателя (IObserver<AggregateResult>)",

@@ -13,7 +13,7 @@ namespace DigiTFactory.Libraries.Analyzers.Storage
     {
         public const string DiagnosticId = "QG305";
 
-        private static readonly DiagnosticDescriptor Rule = new DiagnosticDescriptor(
+        private static readonly DiagnosticDescriptor Rule = RuleDescriptor.Create(
             DiagnosticId,
             "Проекция идемпотентна (Version)",
             "Проекция '{0}' должна проверять Version (existing.Version >= domainEvent.Version) перед Upsert — иначе повторное событие перезапишет read-модель",

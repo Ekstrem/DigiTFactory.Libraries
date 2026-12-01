@@ -16,7 +16,7 @@ namespace DigiTFactory.Libraries.Analyzers.Testing
     {
         public const string DiagnosticId = "QG702";
 
-        private static readonly DiagnosticDescriptor Rule = new DiagnosticDescriptor(
+        private static readonly DiagnosticDescriptor Rule = RuleDescriptor.Create(
             DiagnosticId,
             "Нет обязательной проверки покрытия агрегата",
             "Добавь AggregateCoverage.Verify<TAggregate> и AggregateCoverage.VerifyInvariants в {0}: каждый бизнес-метод и каждый инвариант должны иметь тест (QG-702)",

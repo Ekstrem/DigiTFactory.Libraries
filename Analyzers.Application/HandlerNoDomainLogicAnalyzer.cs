@@ -13,7 +13,7 @@ namespace DigiTFactory.Libraries.Analyzers.Application
     {
         public const string DiagnosticId = "QG203";
 
-        private static readonly DiagnosticDescriptor Rule = new DiagnosticDescriptor(
+        private static readonly DiagnosticDescriptor Rule = RuleDescriptor.Create(
             DiagnosticId,
             "Обработчик без доменной логики",
             "Обработчик '{0}' содержит доменную валидацию (*Validator) — валидация/переходы только в агрегате (IBusinessOperationValidator/Assertion)",

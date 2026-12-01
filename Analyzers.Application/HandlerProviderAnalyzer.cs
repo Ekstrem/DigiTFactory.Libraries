@@ -13,7 +13,7 @@ namespace DigiTFactory.Libraries.Analyzers.Application
     {
         public const string DiagnosticId = "QG202";
 
-        private static readonly DiagnosticDescriptor Rule = new DiagnosticDescriptor(
+        private static readonly DiagnosticDescriptor Rule = RuleDescriptor.Create(
             DiagnosticId,
             "Обработчик использует провайдер",
             "Обработчик '{0}' вызывает Aggregate.CreateInstance напрямую — используй AggregateProvider (декорирует агрегат Notifier'ом, QG-101)",

@@ -12,7 +12,7 @@ namespace DigiTFactory.Libraries.Analyzers.Domain
     {
         public const string DiagnosticId = "QG013";
 
-        private static readonly DiagnosticDescriptor Rule = new DiagnosticDescriptor(
+        private static readonly DiagnosticDescriptor Rule = RuleDescriptor.Create(
             DiagnosticId,
             "Корень агрегата реализует IAggregateRoot",
             "Тип '{0}' (имя *Root) должен реализовать IAggregateRoot<TBC>, а не только IValueObject",

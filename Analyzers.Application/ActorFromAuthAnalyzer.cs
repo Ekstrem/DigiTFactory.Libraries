@@ -12,7 +12,7 @@ namespace DigiTFactory.Libraries.Analyzers.Application
     {
         public const string DiagnosticId = "QG209";
 
-        private static readonly DiagnosticDescriptor Rule = new DiagnosticDescriptor(
+        private static readonly DiagnosticDescriptor Rule = RuleDescriptor.Create(
             DiagnosticId,
             "Владелец — из JWT sub, не из тела команды",
             "Команда '{0}' не должна нести ClientId — владелец/actor берётся из авторизации (JWT sub)",

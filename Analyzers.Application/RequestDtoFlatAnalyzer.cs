@@ -12,7 +12,7 @@ namespace DigiTFactory.Libraries.Analyzers.Application
     {
         public const string DiagnosticId = "QG206";
 
-        private static readonly DiagnosticDescriptor Rule = new DiagnosticDescriptor(
+        private static readonly DiagnosticDescriptor Rule = RuleDescriptor.Create(
             DiagnosticId,
             "Request DTO плоский",
             "Тип '{0}' (имя *Command/*Query) не должен реализовать IValueObject — Request DTO плоский, без доменных VO",

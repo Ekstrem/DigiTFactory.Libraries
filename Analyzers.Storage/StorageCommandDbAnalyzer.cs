@@ -12,7 +12,7 @@ namespace DigiTFactory.Libraries.Analyzers.Storage
     {
         public const string DiagnosticId = "QG301";
 
-        private static readonly DiagnosticDescriptor Rule = new DiagnosticDescriptor(
+        private static readonly DiagnosticDescriptor Rule = RuleDescriptor.Create(
             DiagnosticId,
             "Event Store — библиотечный",
             "Тип '{0}' — кастомный command DbContext; используй библиотечный EventStoreDbContext + AddEventStorePostgres (IAnemicModelRepository)",

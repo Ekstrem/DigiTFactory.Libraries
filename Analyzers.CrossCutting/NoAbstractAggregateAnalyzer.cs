@@ -18,7 +18,7 @@ namespace DigiTFactory.Libraries.Analyzers.CrossCutting
     {
         public const string DiagnosticId = "QG602";
 
-        private static readonly DiagnosticDescriptor Rule = new DiagnosticDescriptor(
+        private static readonly DiagnosticDescriptor Rule = RuleDescriptor.Create(
             DiagnosticId,
             "Абстрактный (metadata-driven) агрегат запрещён",
             "Тип '{0}' — абстрактный агрегат; используй классический CEQRS (обычный класс + IAggregate<T>)",

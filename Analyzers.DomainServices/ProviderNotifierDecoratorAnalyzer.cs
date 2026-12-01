@@ -13,7 +13,7 @@ namespace DigiTFactory.Libraries.Analyzers.DomainServices
     {
         public const string DiagnosticId = "QG101";
 
-        private static readonly DiagnosticDescriptor Rule = new DiagnosticDescriptor(
+        private static readonly DiagnosticDescriptor Rule = RuleDescriptor.Create(
             DiagnosticId,
             "AggregateProvider декорирует агрегат Notifier'ом",
             "AggregateProvider должен декорировать загруженный агрегат Notifier'ом (PipeTo/PipeNotifierToContract)",

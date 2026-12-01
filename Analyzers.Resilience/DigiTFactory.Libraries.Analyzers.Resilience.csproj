@@ -8,7 +8,7 @@
     <RootNamespace>DigiTFactory.Libraries.Analyzers.Resilience</RootNamespace>
     <AssemblyName>DigiTFactory.Libraries.Analyzers.Resilience</AssemblyName>
     <PackageId>DigiTFactory.Libraries.Analyzers.Resilience</PackageId>
-    <Version>0.1.1</Version>
+    <Version>0.1.2</Version>
     <Description>Roslyn analyzers for resilience rules (DigiTFactory EDM quality gates QG-609..614): IHttpClientFactory, EF retry-on-failure, Polly policies, sync-over-async, health checks.</Description>
     <IsPackable>true</IsPackable>
     <DevelopmentDependency>true</DevelopmentDependency>

@@ -13,7 +13,7 @@ namespace DigiTFactory.Libraries.Analyzers.DomainServices
     {
         public const string DiagnosticId = "QG104";
 
-        private static readonly DiagnosticDescriptor Rule = new DiagnosticDescriptor(
+        private static readonly DiagnosticDescriptor Rule = RuleDescriptor.Create(
             DiagnosticId,
             "BusAdapter только публикует",
             "BusAdapter должен только публиковать событие (IEventBus.Publish); сохранение (SaveEventAsync) — в отдельном подписчике шины (*EventStoreHandler), а не в BusAdapter",

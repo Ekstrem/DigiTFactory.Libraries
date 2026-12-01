@@ -12,7 +12,7 @@ namespace DigiTFactory.Libraries.Analyzers.Storage
     {
         public const string DiagnosticId = "QG304";
 
-        private static readonly DiagnosticDescriptor Rule = new DiagnosticDescriptor(
+        private static readonly DiagnosticDescriptor Rule = RuleDescriptor.Create(
             DiagnosticId,
             "Проекция — IDomainEventHandler",
             "Тип '{0}' (имя *EventHandler/*EventConsumer) должен реализовать IDomainEventHandler<TBC> (+ IObserver<IDomainEvent<TBC>>)",

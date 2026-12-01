@@ -13,7 +13,7 @@ namespace DigiTFactory.Libraries.Analyzers.DomainServices
     {
         public const string DiagnosticId = "QG106";
 
-        private static readonly DiagnosticDescriptor Rule = new DiagnosticDescriptor(
+        private static readonly DiagnosticDescriptor Rule = RuleDescriptor.Create(
             DiagnosticId,
             "Своя инфраструктура запрещена",
             "Тип '{0}' — самописная инфраструктура; используй библиотечный DigiTFactory (QG-106/QG-301)",

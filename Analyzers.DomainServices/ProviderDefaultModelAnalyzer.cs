@@ -13,7 +13,7 @@ namespace DigiTFactory.Libraries.Analyzers.DomainServices
     {
         public const string DiagnosticId = "QG102";
 
-        private static readonly DiagnosticDescriptor Rule = new DiagnosticDescriptor(
+        private static readonly DiagnosticDescriptor Rule = RuleDescriptor.Create(
             DiagnosticId,
             "Промах репозитория → DefaultAnemicModel",
             "AggregateProvider должен при промахе репозитория собирать агрегат из DefaultAnemicModel.Create (?? DefaultAnemicModel.Create)",

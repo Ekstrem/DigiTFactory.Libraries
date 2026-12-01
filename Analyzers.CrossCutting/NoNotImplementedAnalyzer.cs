@@ -12,7 +12,7 @@ namespace DigiTFactory.Libraries.Analyzers.CrossCutting
     {
         public const string DiagnosticId = "QG603";
 
-        private static readonly DiagnosticDescriptor Rule = new DiagnosticDescriptor(
+        private static readonly DiagnosticDescriptor Rule = RuleDescriptor.Create(
             DiagnosticId,
             "Заглушки запрещены",
             "NotImplementedException в продуктовом коде запрещён (QG-603)",

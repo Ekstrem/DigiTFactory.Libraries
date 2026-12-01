@@ -15,7 +15,7 @@ namespace DigiTFactory.Libraries.Analyzers.DomainServices
     {
         public const string DiagnosticId = "QG103";
 
-        private static readonly DiagnosticDescriptor Rule = new DiagnosticDescriptor(
+        private static readonly DiagnosticDescriptor Rule = RuleDescriptor.Create(
             DiagnosticId,
             "Notifier декорирует агрегат и рассылает результат",
             "Notifier '{0}' должен реализовать интерфейс агрегата (I{Context}Aggregate или IAggregate<T>) и IObservable<AggregateResult<...>>, чтобы декорировать бизнес-методы и рассылать результат подписчикам",

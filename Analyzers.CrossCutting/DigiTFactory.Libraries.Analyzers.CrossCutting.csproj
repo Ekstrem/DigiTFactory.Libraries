@@ -8,7 +8,7 @@
     <RootNamespace>DigiTFactory.Libraries.Analyzers.CrossCutting</RootNamespace>
     <AssemblyName>DigiTFactory.Libraries.Analyzers.CrossCutting</AssemblyName>
     <PackageId>DigiTFactory.Libraries.Analyzers.CrossCutting</PackageId>
-    <Version>0.4.1</Version>
+    <Version>0.4.2</Version>
     <Description>Roslyn analyzers for cross-cutting rules (DigiTFactory EDM quality gates QG-6xx).</Description>
     <IsPackable>true</IsPackable>
     <DevelopmentDependency>true</DevelopmentDependency>

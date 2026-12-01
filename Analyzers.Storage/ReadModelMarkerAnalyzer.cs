@@ -12,7 +12,7 @@ namespace DigiTFactory.Libraries.Analyzers.Storage
     {
         public const string DiagnosticId = "QG303";
 
-        private static readonly DiagnosticDescriptor Rule = new DiagnosticDescriptor(
+        private static readonly DiagnosticDescriptor Rule = RuleDescriptor.Create(
             DiagnosticId,
             "Read-модель реализует IReadModel",
             "Тип '{0}' (имя *ReadModel) должен реализовать IReadModel<TBC>",

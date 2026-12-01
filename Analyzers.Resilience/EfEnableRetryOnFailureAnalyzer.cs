@@ -13,7 +13,7 @@ namespace DigiTFactory.Libraries.Analyzers.Resilience
     {
         public const string DiagnosticId = "QG610";
 
-        private static readonly DiagnosticDescriptor Rule = new DiagnosticDescriptor(
+        private static readonly DiagnosticDescriptor Rule = RuleDescriptor.Create(
             DiagnosticId,
             "Устойчивое EF-подключение обязательно",
             "UseNpgsql/UseSqlServer должно настраивать EnableRetryOnFailure (QG-610)",

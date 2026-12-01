@@ -12,10 +12,10 @@ namespace DigiTFactory.Libraries.Analyzers.Resilience
     {
         public const string DiagnosticId = "QG609";
 
-        private static readonly DiagnosticDescriptor Rule = new DiagnosticDescriptor(
+        private static readonly DiagnosticDescriptor Rule = RuleDescriptor.Create(
             DiagnosticId,
             "new HttpClient() запрещён",
-            "Создавать HttpClient напрямую запрещено (исчерпание сокетов). Используйте IHttpClientFactory/AddHttpClient (QG-609)",
+            "Создавать HttpClient напрямую запрещено (исчерпание сокетов); используйте IHttpClientFactory/AddHttpClient (QG-609)",
             "DigiTFactory",
             DiagnosticSeverity.Error,
             isEnabledByDefault: true);
