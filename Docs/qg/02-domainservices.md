@@ -13,7 +13,7 @@
 | <a id="qg-109"></a>QG-109 | `AggregateProvider` инжектит только библиотечные зависимости | анализатор QG109 | 🔴 | статья 7 | применён |
 | <a id="qg-110"></a>QG-110 | Команда использует `GetAggregateWithCompletionAsync` + `await completion` | анализатор QG110 | 🟠 | SeedWorks 0.7.0 | применён |
 | <a id="qg-111"></a>QG-111 | Durable publish: `HandleAsync` ожидается до возврата `PublishAsync`, `completion` завершается после durable-записи | анализатор + regression | 🔴 | BE-145/148 | применён |
-| <a id="qg-112"></a>QG-112 | В событийный конвейер допускается только `IPublishableAggregateResult`; `Success`/`WithWarnings` публикуемы, `Exception` — нет; cast/reflection для обхода запрещены | анализатор QG112 + типы публикации | 🔴 | владелец + @DR 2026-12-01 | API SeedWorks 0.10.0; анализатор ожидает |
+| <a id="qg-112"></a>QG-112 | В событийный конвейер допускается только `IPublishableAggregateResult`; `Success`/`WithWarnings` публикуемы, `Exception` — нет; cast/reflection для обхода запрещены | анализатор QG112 + типы публикации | 🔴 | владелец + @DR 2026-12-01 | применён в Analyzers.DomainServices 0.6.5 для доказуемых publish-обходов |
 
 ### Как надо: BusAdapter
 
@@ -49,11 +49,33 @@ public interface IPublishableAggregateResult<TBC, TModel>
 
 `AggregateResultSuccess` и `AggregateResultWithWarnings` реализуют его; `AggregateResultException` — нет. Публикация принимает только `IPublishableAggregateResult`, поэтому failed result нельзя передать в событийный конвейер без намеренного обхода типов.
 
+Если observer получает базовый `AggregateResult`, сначала выполняется pattern matching; публикуется свойство именно publishable-переменной:
+
+```csharp
+public void OnNext(AggregateResult<IChat, IChatAnemicModel> result)
+{
+    if (result is IPublishableAggregateResult<IChat, IChatAnemicModel> publishable)
+        _eventBus.Publish(publishable.Event);
+}
+```
+
+QG112 semantic-распознаёт `IEventBusProducer.Publish/PublishAsync` и прослеживает прямой аргумент либо одноуровневую локальную инициализацию. Не выдаются диагностики вместо компилятора для несовместимого аргумента `Publish`, не проверяется HTTP mapping и не запрещается ручной `DomainEvent`, не связанный с `AggregateResult`.
+
+Граница анализа: гарантированно ловятся `Event` непublishable static type, явный/`as`-cast (в том числе через локальную переменную), прямой `typeof(AggregateResult<...>).GetProperty("Event")` или `result.GetType().GetProperty("Event")`, а также ручной `DomainEvent`, в аргументах которого непосредственно используется `AggregateResult`. Сложный межпроцедурный data-flow, reflection через произвольные `Type`/`PropertyInfo` и косвенно вычисленные события не объявляются доказанными.
+
 ### Как не надо
 
 ```csharp
 if (result.Result == DomainOperationResultEnum.Exception)
     await bus.PublishAsync(result.Event); // QG-112: failed result не публикуется
+```
+
+```csharp
+// Все три конструкции — намеренный обход publishable-контракта (QG112).
+bus.Publish(((IPublishableAggregateResult<IChat, IChatAnemicModel>)result).Event);
+var property = result.GetType().GetProperty("Event");
+bus.Publish((IDomainEvent<IChat>)property.GetValue(result));
+bus.Publish(new DomainEvent<IChat>(result.BusinessOperationData /* остальные аргументы */));
 ```
 
 ```csharp

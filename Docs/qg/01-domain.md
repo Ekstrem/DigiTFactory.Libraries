@@ -12,7 +12,7 @@
 | <a id="qg-006"></a>QG-006 | У агрегата **нет** публичных сеттеров/изменяемых полей | grep `public .* set` в Implementation → fail | 🔴 | статья 7 | применён |
 | <a id="qg-007"></a>QG-007 | Бизнес-метод возвращает `AggregateResult<TBC, TAM>` | grep `AggregateResult<` в сигнатурах | 🔴 | статья 7 | применён |
 | <a id="qg-008"></a>QG-008 | Бизнес-метод **не мутирует** состояние — порождает новую `AnemicModel` | grep мутаций в методе → fail | 🔴 | статья 7 |  |
-| <a id="qg-009"></a>QG-009 | Результат несёт **старую и новую** модель через канонический `AggregateOperation<TBC>.Commit(old, new)`; old — состояние до команды, new — кандидат после команды с заполненными `Version`/`CommandName`/`SubjectName` | AST builder + анализатор перехода | 🔴 | владелец + @DR 2026-12-01 | API SeedWorks 0.10.0; анализатор ожидает |
+| <a id="qg-009"></a>QG-009 | Результат несёт **старую и новую** модель через канонический `AggregateOperation<TBC>.Commit(old, new)`; old — состояние до команды, new — кандидат после команды с заполненными `Version`/`CommandName`/`SubjectName` | AST builder + анализатор перехода | 🔴 | владелец + @DR 2026-12-01 | частично: QG017 требует Commit; анализ old/new-перехода не реализован |
 | <a id="qg-010"></a>QG-010 | `I{Context}AnemicModel : IAnemicModel<I{Context}>` | grep `: IAnemicModel<` | 🔴 | SeedWorks | применён |
 | <a id="qg-011"></a>QG-011 | `AnemicModel` иммутабельна (readonly-поля, без сеттеров) | grep `set;` в AnemicModel → fail | 🔴 | статья 7 | применён |
 | <a id="qg-012"></a>QG-012 | Есть `DefaultAnemicModel` (пустая) с `Create(Guid id)` | grep `class DefaultAnemicModel` | 🔴 | статья 7 | применён |
@@ -20,19 +20,19 @@
 | <a id="qg-014"></a>QG-014 | Каждый VO реализует `IValueObject` | grep `: IValueObject` | 🔴 | SeedWorks | применён |
 | <a id="qg-015"></a>QG-015 | VO: приватный конструктор + фабрика `CreateInstance`, без сеттеров | grep `private .*(` + `CreateInstance` | 🔴 | статья 7 | применён |
 | <a id="qg-016"></a>QG-016 | Возможность выполнения команды — `IBusinessOperationValidator<TBC,TModel>`; корректность результата/перехода — `IBusinessOperationAssertion<TBC,TModel>`; обе получают old/new; бизнес-проверки вне спецификаций запрещены | анализатор QG016 + AST императивных обходов | 🔴 | владелец + @DR 2026-12-01 | частично |
-| <a id="qg-017"></a>QG-017 | Стадии явны: `ValidateCommand<T>()+` или `WithoutCommandValidation()`; затем `ValidateState<T>()+` + `ToAggregateResult()` или `WithoutStateAssertions()`; полное отсутствие правил — `WithoutValidation()` | AST канонической грамматики builder | 🔴 | владелец + @DR 2026-12-01 | API SeedWorks 0.10.0; анализатор ожидает |
+| <a id="qg-017"></a>QG-017 | Стадии явны: `ValidateCommand<T>()+` или `WithoutCommandValidation()`; затем `ValidateState<T>()+` + `ToAggregateResult()` или `WithoutStateAssertions()`; полное отсутствие правил — `WithoutValidation()` | Roslyn semantic-анализ канонической грамматики builder | 🔴 | владелец + @DR 2026-12-01 | применён в Analyzers.Domain 0.8.0 |
 | <a id="qg-018"></a>QG-018 | `DomainResult` определяется бизнесом и **не зависит** от Validator/Assertion; обе могут дать `Exception` или `WithWarnings`; `Success` для отказавшей спецификации запрещён | анализатор QG018 + behavior-тесты агрегации результата | 🔴 | владелец + @DR 2026-12-01 | применён для декларации |
 | <a id="qg-019"></a>QG-019 | State machine явно промоделирован и охраняется переходами через validator/assertion | матрица операция → правила + тесты переходов | 🔴 | статья 7 |  |
 | <a id="qg-020"></a>QG-020 | Реализация модели — `internal` + `InternalsVisibleTo` (наружу — только абстракции) | анализатор QG020 | 🟠 | статья 7 | применён |
 | <a id="qg-021"></a>QG-021 | Каждый **publishable** результат порождает ровно одно событие; `AggregateResultException` publishable-события не имеет | типы результата + behavior-тесты публикации | 🔴 | владелец + @DR 2026-12-01 | API SeedWorks 0.10.0 |
 | <a id="qg-022"></a>QG-022 | Namespace: `{Context}.Domain` / `.Abstraction` / `.Implementation` / `.Specifications` | grep `namespace {Context}.Domain` | 🟡 | Chat/BC-Journal |  |
-| <a id="qg-023"></a>QG-023 | `AggregateResult` создаётся только билдером; прямые конструкторы, собственные наследники и helper-методы, возвращающие результат в обход builder, запрещены | анализатор QG023 + закрытые конструкторы/наследование | 🔴 | владелец + @DR 2026-12-01 | анализатор ожидает |
+| <a id="qg-023"></a>QG-023 | `AggregateResult` создаётся только билдером; прямые конструкторы, собственные наследники и helper-методы, возвращающие результат в обход builder, запрещены | анализатор QG023 + закрытые конструкторы/наследование | 🔴 | владелец + @DR 2026-12-01 | применён в Analyzers.Domain 0.8.0 |
 | <a id="qg-024"></a>QG-024 | Спецификации чистые, stateless, с публичным беспараметрическим конструктором; без DI, mutable state, ORM/СУБД, I/O, сети и зависимостей других слоёв | анализатор QG024 | 🔴 | владелец + @DR 2026-12-01 | применён |
-| <a id="qg-025"></a>QG-025 | Матрица «операция → спецификации» полна; дубль спецификации в одной стадии — ошибка, неиспользуемая доменная спецификация — warning; явные `Without...` не нарушение | анализатор QG025 + operation matrix | 🔴/🟡 | владелец + @DR 2026-12-01 | анализатор ожидает |
+| <a id="qg-025"></a>QG-025 | Матрица «операция → спецификации» полна; дубль спецификации в одной стадии — ошибка, неиспользуемая доменная спецификация — warning; явные `Without...` не нарушение | анализатор QG025 + operation matrix | 🔴/🟡 | владелец + @DR 2026-12-01 | частично в 0.8.0: duplicates + matrix; unused warning не реализован из-за недоказуемой reachability |
 
 ### Как надо: канонический результат операции
 
-Ниже — API `AggregateOperation`, реализованный в SeedWorks 0.10.0. AST-анализаторы структуры builder выделяются отдельно и не считаются частью уже опубликованного Analyzers.Domain 0.7.0.
+Ниже — API `AggregateOperation`, реализованный в SeedWorks 0.10.0. Семантические анализаторы структуры builder входят в Analyzers.Domain 0.8.0.
 
 ```csharp
 return AggregateOperation<IChat>
@@ -69,6 +69,39 @@ return AggregateOperation<IChat>
     .Commit(_anemicModel, newModel)
     .WithoutValidation();
 ```
+
+QG017 проверяет **непосредственную fluent-цепочку** в каждом возвращаемом выражении метода, чей return type семантически является `AggregateResult<,>` или его наследником. Это намеренная граница: разнесение цепочки по locals и передача builder через helper не раскрываются как каноническая операция; бизнес-метод должен явно показать `Commit`, стадии и терминатор. Если выражение ещё имеет builder-тип и `return` уже не компилируется, QG017 не дублирует CS0029/CS0266.
+
+Нарушения, которые компилятор сам по типам не запрещает:
+
+```csharp
+// Нет явной command-стадии.
+return AggregateOperation<IChat>.Commit(oldModel, newModel)
+    .ValidateState<ResultingStateIsValidAssertion>()
+    .ToAggregateResult();
+
+// ToAggregateResult без assertions: нужен WithoutStateAssertions.
+return AggregateOperation<IChat>.Commit(oldModel, newModel)
+    .WithoutCommandValidation()
+    .ToAggregateResult();
+
+// Helper не может скрыть отсутствующий ToAggregateResult/WithoutStateAssertions.
+return Finish(AggregateOperation<IChat>.Commit(oldModel, newModel)
+    .ValidateCommand<CommandCanBeExecutedValidator>()
+    .ValidateState<ResultingStateIsValidAssertion>());
+```
+
+### QG025: детерминированная матрица и граница unused-анализа
+
+QG025 анализирует максимальные прямые fluent-цепочки, у которых semantic-корень — `AggregateOperation<TBC>.Commit`. Generic-аргументы сравниваются как `ITypeSymbol` через `SymbolEqualityComparer`: дубль в command- и дубль в state-стадии являются ошибками, а один тип в двух разных стадиях разрешён. Диагностика содержит матрицу в стабильном формате:
+
+```text
+{ Operation = ProbeAggregate.Handle(), Chain = Commit -> ValidateCommand<FirstCommandValidator> -> ValidateCommand<FirstCommandValidator> -> WithoutStateAssertions, CommandSpecs = [FirstCommandValidator, FirstCommandValidator], StateSpecs = [] }
+```
+
+`Chain` сохраняет порядок вызовов и явные `WithoutCommandValidation`, `WithoutStateAssertions`, `WithoutValidation`; сами эти маркеры нарушением не являются. `CommandSpecs` и `StateSpecs` выводятся в порядке регистрации.
+
+**Не реализовано:** warning о неиспользуемой спецификации и утверждение о полноте матрицы для операций, разнесённых по helpers/locals или собранных в другой сборке. Public-спецификация может вызываться через reflection, DI или внешним потребителем, а локального поиска недостаточно для доказательства неиспользуемости. Анализатор не выдаёт спекулятивные warning вместо reachability-анализа.
 
 ### Как надо: чистая спецификация
 
@@ -125,3 +158,12 @@ public DomainOperationResultEnum DomainResult => DomainOperationResultEnum.Succe
 ```csharp
 return new AggregateResultSuccess<IChat, IChatAnemicModel>(data);
 ```
+
+Helper-фабрика, просто передающая готовый результат, тоже нарушает QG023 — legacy-код исключением не является:
+
+```csharp
+public static AggregateResult<IChat, IChatAnemicModel> FromExisting(
+    AggregateResult<IChat, IChatAnemicModel> result) => result;
+```
+
+QG023 разрешает результат только из semantic-распознанной цепочки `AggregateOperation`. Собственные наследники и прямые `new AggregateResultSuccess/Exception/WithWarnings` запрещены; порядок стадий внутри builder дополнительно проверяет QG017.
