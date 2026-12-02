@@ -79,7 +79,11 @@ public sealed class DualSpecification : IBusinessOperationValidator<IProbe, Prob
     public async Task QG017_WhenInputAwareValidatorIsInstance_HasNoDiagnostic()
     {
         var source = Usings + Specifications + @"
-public sealed class ProbeAggregate
+public interface IProbeAggregate
+{
+    AggregateResult<IProbe, ProbeModel> Handle();
+}
+public sealed class ProbeAggregate : IProbeAggregate
 {
     private static readonly ProbeModel Old = new ProbeModel();
     private static readonly ProbeModel Next = new ProbeModel();
@@ -96,7 +100,11 @@ public sealed class ProbeAggregate
     public async Task QG017_WhenTerminalIsHiddenBehindHelper_ReportsDiagnostic()
     {
         var source = Usings + Specifications + @"
-public sealed class ProbeAggregate
+public interface IProbeAggregate
+{
+    AggregateResult<IProbe, ProbeModel> Handle();
+}
+public sealed class ProbeAggregate : IProbeAggregate
 {
     private static readonly ProbeModel Old = new ProbeModel();
     private static readonly ProbeModel Next = new ProbeModel();
@@ -118,7 +126,11 @@ public sealed class ProbeAggregate
     public async Task QG017_WhenCommitIsMissing_ReportsDiagnostic()
     {
         var source = Usings + @"
-public sealed class ProbeAggregate
+public interface IProbeAggregate
+{
+    AggregateResult<IProbe, ProbeModel> Handle(BusinessOperationData<IProbe, ProbeModel> data);
+}
+public sealed class ProbeAggregate : IProbeAggregate
 {
     public AggregateResult<IProbe, ProbeModel> Handle(BusinessOperationData<IProbe, ProbeModel> data)
         => new AggregateResultSuccess<IProbe, ProbeModel>(data);
@@ -146,7 +158,11 @@ public sealed class FakeBuilder
 {
     public AggregateResult<IProbe, ProbeModel> WithoutValidation() => null;
 }
-public sealed class ProbeAggregate
+public interface IProbeAggregate
+{
+    AggregateResult<IProbe, ProbeModel> Handle();
+}
+public sealed class ProbeAggregate : IProbeAggregate
 {
     private static readonly ProbeModel Old = new ProbeModel();
     private static readonly ProbeModel Next = new ProbeModel();
@@ -343,7 +359,11 @@ public sealed class PotentiallyUnusedValidator : IBusinessOperationValidator<IPr
 
     private static string OperationSource(string chain)
         => Usings + Specifications + @"
-public sealed class ProbeAggregate
+public interface IProbeAggregate
+{
+    AggregateResult<IProbe, ProbeModel> Handle();
+}
+public sealed class ProbeAggregate : IProbeAggregate
 {
     private static readonly ProbeModel Old = new ProbeModel();
     private static readonly ProbeModel Next = new ProbeModel();

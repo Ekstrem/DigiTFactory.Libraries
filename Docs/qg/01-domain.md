@@ -20,13 +20,13 @@
 | <a id="qg-014"></a>QG-014 | Каждый VO реализует `IValueObject` | grep `: IValueObject` | 🔴 | SeedWorks | применён |
 | <a id="qg-015"></a>QG-015 | VO: приватный конструктор + фабрика `CreateInstance`, без сеттеров | grep `private .*(` + `CreateInstance` | 🔴 | статья 7 | применён |
 | <a id="qg-016"></a>QG-016 | Возможность выполнения команды — `IBusinessOperationValidator<TBC,TModel>`; корректность результата/перехода — `IBusinessOperationAssertion<TBC,TModel>`; обе получают old/new; бизнес-проверки вне спецификаций запрещены | анализатор QG016 + AST императивных обходов | 🔴 | владелец + @DR 2026-12-01 | частично |
-| <a id="qg-017"></a>QG-017 | Стадии явны: `ValidateCommand<T>()+` или input-aware `ValidateCommand(instance)`; либо `WithoutCommandValidation()`; затем `ValidateState<T>()+` + `ToAggregateResult()` или `WithoutStateAssertions()`; полное отсутствие правил — `WithoutValidation()` | Roslyn semantic-анализ канонической грамматики builder | 🔴 | владелец + @DR 2026-12-01 | API SeedWorks 0.10.x; анализатор 0.8.1 |
+| <a id="qg-017"></a>QG-017 | Стадии явны: `ValidateCommand<T>()+` или input-aware `ValidateCommand(instance)`; либо `WithoutCommandValidation()`; затем `ValidateState<T>()+` + `ToAggregateResult()` или `WithoutStateAssertions()`; полное отсутствие правил — `WithoutValidation()`; применяется только к реальному агрегату, не к Notifier/decorator | Roslyn semantic-анализ канонической грамматики builder + scope агрегата | 🔴 | владелец + @DR 2026-12-01 | API SeedWorks 0.10.x; анализатор 0.8.2 |
 | <a id="qg-018"></a>QG-018 | `DomainResult` определяется бизнесом и **не зависит** от Validator/Assertion; обе могут дать `Exception` или `WithWarnings`; `Success` для отказавшей спецификации запрещён | анализатор QG018 + behavior-тесты агрегации результата | 🔴 | владелец + @DR 2026-12-01 | применён для декларации |
 | <a id="qg-019"></a>QG-019 | State machine явно промоделирован и охраняется переходами через validator/assertion | матрица операция → правила + тесты переходов | 🔴 | статья 7 |  |
 | <a id="qg-020"></a>QG-020 | Реализация модели — `internal` + `InternalsVisibleTo` (наружу — только абстракции) | анализатор QG020 | 🟠 | статья 7 | применён |
 | <a id="qg-021"></a>QG-021 | Каждый **publishable** результат порождает ровно одно событие; `AggregateResultException` publishable-события не имеет | типы результата + behavior-тесты публикации | 🔴 | владелец + @DR 2026-12-01 | API SeedWorks 0.10.0 |
 | <a id="qg-022"></a>QG-022 | Namespace: `{Context}.Domain` / `.Abstraction` / `.Implementation` / `.Specifications` | grep `namespace {Context}.Domain` | 🟡 | Chat/BC-Journal |  |
-| <a id="qg-023"></a>QG-023 | `AggregateResult` создаётся только билдером; прямые конструкторы, собственные наследники и helper-методы, возвращающие результат в обход builder, запрещены | анализатор QG023 + закрытые конструкторы/наследование | 🔴 | владелец + @DR 2026-12-01 | применён в Analyzers.Domain 0.8.0 |
+| <a id="qg-023"></a>QG-023 | `AggregateResult` создаётся только билдером; прямые конструкторы, собственные наследники и helper-методы, возвращающие результат в обход builder, запрещены; pass-through Notifier/decorator не создаёт результат и не входит в helper-scope | анализатор QG023 + закрытые конструкторы/наследование | 🔴 | владелец + @DR 2026-12-01 | анализатор 0.8.2 |
 | <a id="qg-024"></a>QG-024 | Спецификации чистые и без инфраструктуры; stateless — предпочтительны, input-aware command validator может иметь конструктор только с `IValueObject`-параметрами и readonly VO-полями; assertions остаются type-only | анализатор QG024 | 🔴 | владелец + @DR 2026-12-01 | применён; VO-input 0.8.1 |
 | <a id="qg-025"></a>QG-025 | Матрица «операция → спецификации» полна; дубль спецификации в одной стадии — ошибка, неиспользуемая доменная спецификация — warning; явные `Without...` не нарушение | анализатор QG025 + operation matrix | 🔴/🟡 | владелец + @DR 2026-12-01 | частично в 0.8.0: duplicates + matrix; unused warning не реализован из-за недоказуемой reachability |
 
@@ -102,6 +102,13 @@ QG025 анализирует максимальные прямые fluent-цеп
 `Chain` сохраняет порядок вызовов и явные `WithoutCommandValidation`, `WithoutStateAssertions`, `WithoutValidation`; сами эти маркеры нарушением не являются. `CommandSpecs` и `StateSpecs` выводятся в порядке регистрации.
 
 **Не реализовано:** warning о неиспользуемой спецификации и утверждение о полноте матрицы для операций, разнесённых по helpers/locals или собранных в другой сборке. Public-спецификация может вызываться через reflection, DI или внешним потребителем, а локального поиска недостаточно для доказательства неиспользуемости. Анализатор не выдаёт спекулятивные warning вместо reachability-анализа.
+
+### Scope: реальный агрегат, а не Notifier/decorator
+
+QG-017/023 не требуют `AggregateOperation` у `DomainEventNotifier`/Notifier. Decorator только
+передаёт уже вычисленный результат наблюдателям; повторный builder означал бы второе вычисление и риск
+двойной публикации. При этом decorator не освобождён от запрета прямого `new AggregateResult...`: если он
+создаёт новый результат вместо pass-through, QG-023 остаётся ошибкой.
 
 ### Как надо: чистая спецификация
 

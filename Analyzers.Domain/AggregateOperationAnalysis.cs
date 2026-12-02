@@ -14,6 +14,7 @@ namespace DigiTFactory.Libraries.Analyzers.Domain
     {
         private const string TacticalPatternsNamespace = "DigiTFactory.Libraries.SeedWorks.TacticalPatterns";
         private const string ResultNamespace = "DigiTFactory.Libraries.SeedWorks.Result";
+        private const string EventsNamespace = "DigiTFactory.Libraries.SeedWorks.Events";
 
         internal static bool IsAggregateResult(ITypeSymbol? type)
         {
@@ -22,6 +23,31 @@ namespace DigiTFactory.Libraries.Analyzers.Domain
                  current = current.BaseType)
             {
                 if (IsNamedType(current, ResultNamespace, "AggregateResult", 2))
+                    return true;
+            }
+
+            return false;
+        }
+
+        internal static bool IsAggregateBusinessMethod(IMethodSymbol method)
+        {
+            var type = method.ContainingType;
+            if (IsResultDecorator(type))
+                return false;
+            return type.AllInterfaces.Any(i => i.Name == "IAggregate" || i.Name.EndsWith("Aggregate"));
+        }
+
+        internal static bool IsResultDecorator(INamedTypeSymbol type)
+        {
+            if (type.AllInterfaces.Any(i =>
+                    i.Name == "IObservable" && i.TypeArguments.Length == 1
+                    && IsAggregateResult(i.TypeArguments[0])))
+                return true;
+
+            for (var current = type.BaseType; current is object; current = current.BaseType)
+            {
+                if (current.Name == "DomainEventNotifier"
+                    && current.ContainingNamespace.ToDisplayString() == EventsNamespace)
                     return true;
             }
 

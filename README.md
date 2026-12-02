@@ -47,7 +47,7 @@
 
 | Пакет | Версия | Правила |
 |-------|--------|---------|
-| `DigiTFactory.Libraries.Analyzers.Domain` | 0.8.1 | QG-001..020, QG-023..025; QG-025: duplicates + matrix |
+| `DigiTFactory.Libraries.Analyzers.Domain` | 0.8.2 | QG-001..020, QG-023..025; QG-025: duplicates + matrix |
 | `DigiTFactory.Libraries.Analyzers.DomainServices` | 0.6.5 | QG-101..112 |
 | `DigiTFactory.Libraries.Analyzers.Application` | 0.2.1 | QG-201..213 |
 | `DigiTFactory.Libraries.Analyzers.Storage` | 0.2.1 | QG-301..311 |
@@ -176,7 +176,7 @@ public interface IBusinessOperationValidator<TBoundedContext>
 <PackageReference Include="DigiTFactory.Libraries.Testing" Version="0.3.0" />
 
 <!-- Качество: анализаторы QG-метода (в каждый проект, PrivateAssets=all) -->
-<PackageReference Include="DigiTFactory.Libraries.Analyzers.Domain" Version="0.8.1" PrivateAssets="all" />
+<PackageReference Include="DigiTFactory.Libraries.Analyzers.Domain" Version="0.8.2" PrivateAssets="all" />
 <PackageReference Include="DigiTFactory.Libraries.Analyzers.DomainServices" Version="0.6.5" PrivateAssets="all" />
 <PackageReference Include="DigiTFactory.Libraries.Analyzers.Application" Version="0.2.0" PrivateAssets="all" />
 <PackageReference Include="DigiTFactory.Libraries.Analyzers.Storage" Version="0.2.0" PrivateAssets="all" />

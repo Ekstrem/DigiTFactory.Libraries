@@ -34,7 +34,8 @@ namespace DigiTFactory.Libraries.Analyzers.Domain
         {
             var methodSyntax = (MethodDeclarationSyntax)context.Node;
             var method = context.SemanticModel.GetDeclaredSymbol(methodSyntax, context.CancellationToken);
-            if (method is null || !AggregateOperationAnalysis.IsAggregateResult(method.ReturnType))
+            if (method is null || !AggregateOperationAnalysis.IsAggregateResult(method.ReturnType)
+                || !AggregateOperationAnalysis.IsAggregateBusinessMethod(method))
                 return;
 
             foreach (var expression in AggregateOperationAnalysis.ReturnedExpressions(methodSyntax))
