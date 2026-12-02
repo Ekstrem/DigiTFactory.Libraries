@@ -76,6 +76,23 @@ public sealed class DualSpecification : IBusinessOperationValidator<IProbe, Prob
     }
 
     [Fact]
+    public async Task QG017_WhenInputAwareValidatorIsInstance_HasNoDiagnostic()
+    {
+        var source = Usings + Specifications + @"
+public sealed class ProbeAggregate
+{
+    private static readonly ProbeModel Old = new ProbeModel();
+    private static readonly ProbeModel Next = new ProbeModel();
+    public AggregateResult<IProbe, ProbeModel> Handle()
+        => AggregateOperation<IProbe>.Commit(Old, Next)
+            .ValidateCommand(new FirstCommandValidator())
+            .WithoutStateAssertions();
+}";
+        var diagnostics = await AnalyzerTestHost.RunAsync(source, new AggregateOperationAnalyzer());
+        Assert.Empty(diagnostics);
+    }
+
+    [Fact]
     public async Task QG017_WhenTerminalIsHiddenBehindHelper_ReportsDiagnostic()
     {
         var source = Usings + Specifications + @"

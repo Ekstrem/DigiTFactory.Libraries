@@ -109,4 +109,41 @@ public sealed class ConfiguredValidator : IBusinessOperationValidator<IProbe, Pr
         Assert.Equal("QG024", diagnostic.Id);
         Assert.Contains("конструктор", diagnostic.GetMessage());
     }
+
+    [Fact]
+    public async Task InputAwareValidator_WhenConstructorUsesValueObject_HasNoDiagnostic()
+    {
+        var source = Usings + @"
+public sealed class CurrentPinCandidate : DigiTFactory.Libraries.SeedWorks.TacticalPatterns.IValueObject
+{
+    public CurrentPinCandidate(string raw) { }
+}
+public sealed class CurrentPinMatchesValidator : IBusinessOperationValidator<IProbe, ProbeModel>
+{
+    private readonly CurrentPinCandidate _candidate;
+    public CurrentPinMatchesValidator(CurrentPinCandidate candidate) => _candidate = candidate;
+    public bool IsSatisfiedBy(BusinessOperationData<IProbe, ProbeModel> data) => true;
+    public string Reason => ""Current PIN is invalid"";
+    public DomainOperationResultEnum DomainResult => DomainOperationResultEnum.Exception;
+}";
+        var diagnostics = await AnalyzerTestHost.RunAsync(source, new PureSpecificationAnalyzer());
+        Assert.Empty(diagnostics);
+    }
+
+    [Fact]
+    public async Task InputAwareAssertion_WhenConstructorUsesValueObject_ReportsQG024()
+    {
+        var source = Usings + @"
+public sealed class Candidate : DigiTFactory.Libraries.SeedWorks.TacticalPatterns.IValueObject { }
+public sealed class InputAwareAssertion : IBusinessOperationAssertion<IProbe, ProbeModel>
+{
+    private readonly Candidate _candidate;
+    public InputAwareAssertion(Candidate candidate) => _candidate = candidate;
+    public bool IsSatisfiedBy(BusinessOperationData<IProbe, ProbeModel> data) => true;
+    public string Reason => ""Invalid"";
+    public DomainOperationResultEnum DomainResult => DomainOperationResultEnum.Exception;
+}";
+        var diagnostics = await AnalyzerTestHost.RunAsync(source, new PureSpecificationAnalyzer());
+        Assert.Equal("QG024", Assert.Single(diagnostics).Id);
+    }
 }

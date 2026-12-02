@@ -9,7 +9,7 @@ using Microsoft.CodeAnalysis.Diagnostics;
 
 namespace DigiTFactory.Libraries.Analyzers.Domain
 {
-    /// <summary>QG-024: спецификация чистая, stateless и конструируется через new().</summary>
+    /// <summary>QG-024: спецификации чистые; command validators могут получать только immutable IValueObject-вход.</summary>
     [DiagnosticAnalyzer(LanguageNames.CSharp)]
     public sealed class PureSpecificationAnalyzer : DiagnosticAnalyzer
     {
@@ -18,7 +18,7 @@ namespace DigiTFactory.Libraries.Analyzers.Domain
         private static readonly DiagnosticDescriptor Rule = RuleDescriptor.Create(
             DiagnosticId,
             "Чистая доменная спецификация",
-            "Спецификация '{0}' нарушает границу доменного слоя: {1}; спецификация должна быть stateless, иметь публичный беспараметрический конструктор и зависеть только от доменной модели, SeedWorks и чистых BCL-типов",
+            "Спецификация '{0}' нарушает чистоту доменного слоя: {1}; инфраструктура запрещена, а input-aware command validator может иметь конструктор только с IValueObject-параметрами и readonly VO-полями",
             "DigiTFactory",
             DiagnosticSeverity.Error,
             isEnabledByDefault: true);
@@ -48,11 +48,20 @@ namespace DigiTFactory.Libraries.Analyzers.Domain
                 return;
 
             var violations = new SortedSet<string>(StringComparer.Ordinal);
-            if (type.Constructors.Any(c => !c.IsStatic && !c.IsImplicitlyDeclared && c.Parameters.Length > 0))
-                violations.Add("параметризованный конструктор");
+            var inputAwareValidator = type.Implements("IBusinessOperationValidator")
+                && !type.Implements("IBusinessOperationAssertion");
+            foreach (var constructor in type.Constructors
+                         .Where(c => !c.IsStatic && !c.IsImplicitlyDeclared && c.Parameters.Length > 0))
+            {
+                if (!inputAwareValidator || constructor.Parameters.Any(p => !IsValueObject(p.Type)))
+                    violations.Add("параметризованный конструктор без доказанного IValueObject-входа команды");
+            }
             foreach (var field in type.GetMembers().OfType<IFieldSymbol>()
                          .Where(f => !f.IsImplicitlyDeclared && !f.IsConst))
-                violations.Add("состояние в поле '" + field.Name + "'");
+            {
+                if (!inputAwareValidator || !field.IsReadOnly || !IsValueObject(field.Type))
+                    violations.Add("состояние в поле '" + field.Name + "'");
+            }
             foreach (var property in type.GetMembers().OfType<IPropertySymbol>()
                          .Where(p => p.SetMethod != null))
                 violations.Add("изменяемое свойство '" + property.Name + "'");
@@ -75,6 +84,18 @@ namespace DigiTFactory.Libraries.Analyzers.Domain
             => type.Implements("IBusinessOperationValidator")
                || type.Implements("IBusinessOperationAssertion")
                || type.Implements("IBusinessOperationSpecification");
+
+        private static bool IsValueObject(ITypeSymbol type)
+        {
+            if (type is not INamedTypeSymbol named)
+                return false;
+            return (named.Name == "IValueObject"
+                    && named.ContainingNamespace.ToDisplayString()
+                        == "DigiTFactory.Libraries.SeedWorks.TacticalPatterns")
+                || named.AllInterfaces.Any(i => i.Name == "IValueObject"
+                    && i.ContainingNamespace.ToDisplayString()
+                        == "DigiTFactory.Libraries.SeedWorks.TacticalPatterns");
+        }
 
         private static bool IsForbiddenNamespace(string ns)
             => ForbiddenNamespacePrefixes.Any(prefix =>

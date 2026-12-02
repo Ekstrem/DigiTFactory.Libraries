@@ -28,6 +28,7 @@ namespace DigiTFactory.Libraries.SeedWorks.Events
 }
 namespace DigiTFactory.Libraries.SeedWorks.TacticalPatterns
 {
+    public interface IValueObject { }
     public interface IAnemicModel<TBC> where TBC : DigiTFactory.Libraries.SeedWorks.Definition.IBoundedContext { }
     public static class AggregateOperation<TBC> where TBC : DigiTFactory.Libraries.SeedWorks.Definition.IBoundedContext
     {
@@ -43,6 +44,8 @@ namespace DigiTFactory.Libraries.SeedWorks.TacticalPatterns
         public CommandValidationBuilder(DigiTFactory.Libraries.SeedWorks.Invariants.BusinessOperationData<TBC, TModel> data) => _data = data;
         public CommandValidationBuilder<TBC, TModel> ValidateCommand<TValidator>()
             where TValidator : DigiTFactory.Libraries.SeedWorks.Invariants.IBusinessOperationValidator<TBC, TModel>, new() => this;
+        public CommandValidationBuilder<TBC, TModel> ValidateCommand<TValidator>(TValidator validator)
+            where TValidator : DigiTFactory.Libraries.SeedWorks.Invariants.IBusinessOperationValidator<TBC, TModel> => this;
         public StateValidationBuilder<TBC, TModel> WithoutCommandValidation() => new StateValidationBuilder<TBC, TModel>(_data);
         public StateValidationBuilder<TBC, TModel> ValidateState<TAssertion>()
             where TAssertion : DigiTFactory.Libraries.SeedWorks.Invariants.IBusinessOperationAssertion<TBC, TModel>, new()

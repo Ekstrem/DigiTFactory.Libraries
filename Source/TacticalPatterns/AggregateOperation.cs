@@ -49,6 +49,15 @@ namespace DigiTFactory.Libraries.SeedWorks.TacticalPatterns
             => new CommandValidationBuilder<TBoundedContext, TModel>(
                 _data, _validators.Concat(new IBusinessOperationValidator<TBoundedContext, TModel>[] { new TValidator() }).ToArray());
 
+        /// <summary>Добавляет input-aware validator с неизменяемым IValueObject-входом команды.</summary>
+        public CommandValidationBuilder<TBoundedContext, TModel> ValidateCommand<TValidator>(TValidator validator)
+            where TValidator : IBusinessOperationValidator<TBoundedContext, TModel>
+        {
+            if (validator is null) throw new ArgumentNullException(nameof(validator));
+            return new CommandValidationBuilder<TBoundedContext, TModel>(
+                _data, _validators.Concat(new IBusinessOperationValidator<TBoundedContext, TModel>[] { validator }).ToArray());
+        }
+
         /// <summary>Явно отмечает отсутствие command validators и открывает state-стадию.</summary>
         public StateValidationBuilder<TBoundedContext, TModel> WithoutCommandValidation()
         {

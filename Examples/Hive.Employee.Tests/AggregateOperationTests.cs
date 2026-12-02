@@ -144,6 +144,22 @@ namespace DigiTFactory.Libraries.Employee.Tests
             Assert.Contains(result.Reason, reason => reason.Contains("AlwaysFailsModelValidator", StringComparison.Ordinal));
         }
 
+        [Fact]
+        public void AggregateOperation_WhenValidatorHasImmutableInput_ShouldNotEventInput()
+        {
+            var (old, next) = Pair();
+            var candidate = CurrentPinCandidate.CreateInstance("0000");
+
+            var result = AggregateOperation<IEmployee>.Commit(old, next)
+                .ValidateCommand(new CurrentPinMatchesValidator(candidate))
+                .WithoutStateAssertions();
+
+            Assert.Equal(DomainOperationResultEnum.Exception, result.Result);
+            Assert.Contains("Current PIN is invalid", result.Reason);
+            Assert.DoesNotContain(result.ChangeValueObjects.Values, value => value is CurrentPinCandidate);
+            Assert.Throws<InvalidOperationException>(() => result.Event);
+        }
+
         private static (Employee Old, Employee Next) Pair()
         {
             var key = ComplexKey.CreateWithUsingCorrelationToken(NewCommand());
@@ -223,6 +239,22 @@ namespace DigiTFactory.Libraries.Employee.Tests
                 return true;
             }
             public string Reason => "not applicable";
+            public DomainOperationResultEnum DomainResult => DomainOperationResultEnum.Exception;
+        }
+        private sealed class CurrentPinCandidate : IValueObject
+        {
+            private CurrentPinCandidate(string value) => Value = value;
+            public string Value { get; }
+            public static CurrentPinCandidate CreateInstance(string value) => new CurrentPinCandidate(value);
+        }
+
+        private sealed class CurrentPinMatchesValidator : IBusinessOperationValidator<IEmployee, Employee>
+        {
+            private readonly CurrentPinCandidate _candidate;
+            public CurrentPinMatchesValidator(CurrentPinCandidate candidate) => _candidate = candidate;
+            public bool IsSatisfiedBy(BusinessOperationData<IEmployee, Employee> data)
+                => data.Aggregate != null && _candidate.Value == "1234";
+            public string Reason => "Current PIN is invalid";
             public DomainOperationResultEnum DomainResult => DomainOperationResultEnum.Exception;
         }
     }
