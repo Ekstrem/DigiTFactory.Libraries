@@ -6,7 +6,7 @@
     <RootNamespace>DigiTFactory.Libraries.CommandRepository.Postgres</RootNamespace>
     <AssemblyName>DigiTFactory.Libraries.CommandRepository.Postgres</AssemblyName>
     <PackageId>DigiTFactory.Libraries.CommandRepository.Postgres</PackageId>
-    <Version>0.4.0</Version>
+    <Version>0.4.1</Version>
     <FileVersion>0.1.0.0</FileVersion>
     <AssemblyVersion>0.1.0.0</AssemblyVersion>
     <Authors>Войтов Евгений</Authors>
@@ -35,13 +35,6 @@
     <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="8.0.2" />
   </ItemGroup>
 
-  <ItemGroup>
-    <!-- Вложить DLL анализатора Storage (QG-3xx) -->
-    <None Include="..\Analyzers.Storage\bin\$(Configuration)\netstandard2.0\DigiTFactory.Libraries.Analyzers.Storage.dll"
-          Pack="true"
-          PackagePath="analyzers/dotnet/cs"
-          Visible="false" />
-  </ItemGroup>
 
   <ItemGroup>
     <None Include="..\LICENSE">

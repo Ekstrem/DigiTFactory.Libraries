@@ -16,13 +16,13 @@
 
 | Пакет | Версия | Описание |
 |-------|--------|----------|
-| `DigiTFactory.Libraries.SeedWorks` | 0.10.1 | Тактические паттерны DDD: интерфейсы, монады, инварианты, типизированный AggregateOperation |
+| `DigiTFactory.Libraries.SeedWorks` | 0.10.2 | Тактические паттерны DDD: интерфейсы, монады, инварианты, типизированный AggregateOperation |
 
 ### Command Side (Event Store)
 
 | Пакет | Версия | Описание |
 |-------|--------|----------|
-| `DigiTFactory.Libraries.CommandRepository.Postgres` | 0.4.0 | Event Store на PostgreSQL (EF Core) |
+| `DigiTFactory.Libraries.CommandRepository.Postgres` | 0.4.1 | Event Store на PostgreSQL (EF Core) |
 | `DigiTFactory.Libraries.CommandRepository.Mongo` | 0.1.2 | Event Store на MongoDB |
 
 ### Event Bus
@@ -160,7 +160,7 @@ public interface IBusinessOperationValidator<TBoundedContext>
 
 ```xml
 <!-- Domain: только SeedWorks -->
-<PackageReference Include="DigiTFactory.Libraries.SeedWorks" Version="0.10.1" />
+<PackageReference Include="DigiTFactory.Libraries.SeedWorks" Version="0.10.2" />
 
 <!-- Api: шина событий (выбрать один) -->
 <PackageReference Include="DigiTFactory.Libraries.EventBus.InMemory" Version="0.2.0" />

@@ -31,6 +31,9 @@ jobs:
     - name: Project pack
       run: dotnet pack CommandRepository.Postgres/DigiTFactory.Libraries.CommandRepository.Postgres.csproj --configuration Release --no-build --output bin/nupkgs
 
+    - name: Verify no embedded analyzers (QG-617)
+      run: python3 tools/check_library_package.py "bin/nupkgs/*.nupkg"
+
     - name: Nuget push to GitHub
       run: dotnet nuget push "bin/nupkgs/*.nupkg" --source https://nuget.pkg.github.com/Ekstrem/index.json --api-key ${{secrets.PACK_ACCESS}} --skip-duplicate
 

@@ -18,6 +18,7 @@
 | <a id="qg-614"></a>QG-614 | Health-checks: `AddHealthChecks` + `MapHealthChecks`/`UseHealthChecks` | анализатор QG614 | 🟠 | статья «monitor app health» | применён |
 | <a id="qg-615"></a>QG-615 | Один public/internal top-level named type на файл; имя файла — `TypeName.cs`; generated code исключён | анализатор QG615 | 🔴 | Journal `JournalQueries.cs` (XDiary 79887e846) | применён |
 | <a id="qg-616"></a>QG-616 | Метод с материализованной коллекцией принимает `IReadOnlyCollection<T>`/`IReadOnlyList<T>`; `ToList` — на границе вызова | semantic-анализатор QG616 | 🔴 | Journal `ResolveNamesAsync` (XDiary 79887e846) | применён |
+| <a id="qg-617"></a>QG-617 | Не-analyzer пакет не содержит `analyzers/**`; QG подключаются явными `Analyzers.* PackageReference`, а не через DLL внутри SeedWorks/Storage | `tools/check_library_package.py` в pack/publish CI | 🔴 | подмена версии QG через SeedWorks 0.10.1 | применён |
 | <a id="qg-701"></a>QG-701 | Имя теста — `Method_When_Should` (виден бизнес-метод и сценарий) | анализатор QG701 | 🟡 | отклонение Journal | применён |
 | <a id="qg-702"></a>QG-702 | Каждый бизнес-метод агрегата и каждый инвариант покрыт тестом (happy + отказ); `*.Domain.Tests` обязан содержать оба coverage-gate | `AggregateCoverage.Verify<T>()` + `VerifyInvariants()` + анализатор QG702 | 🔴 | отклонение Journal | применён |
 | <a id="qg-704"></a>QG-704 | Реально выполняемый full lifecycle: Manual + Garmin, Command → Event Store → replay → projection → Query на настоящей СУБД | CI/integration gate | 🔴 | ACO5.5 reference | шаблон |
@@ -132,6 +133,17 @@ Service-owned сборка определяется структурно, а н�
 Если consumer-contract поднимает реальный WAF провайдера, это допустимо, но не означает обязанность
 покрывать все endpoints или чужую проекцию. Для ранних model-less ошибок входа не создаются доменные
 `AggregateResult`/`BusinessOperationData(default, default)`; используется request validation с HTTP 400.
+
+### Как надо: граница пакета и анализаторов (QG-617)
+
+```xml
+<!-- В SeedWorks.csproj / CommandRepository.Postgres.csproj нет None Pack=...Analyzers.*.dll -->
+<PackageReference Include="DigiTFactory.Libraries.Analyzers.Domain" Version="0.8.2" PrivateAssets="all" />
+<PackageReference Include="DigiTFactory.Libraries.Analyzers.DomainServices" Version="0.6.5" PrivateAssets="all" />
+```
+
+Пакет библиотеки содержит только собственную DLL; QG подключаются явно и версионируются независимо.
+`python3 tools/check_library_package.py "bin/nupkgs/*.nupkg"` падает, если в nupkg появился `analyzers/**`.
 
 ### Как надо: async
 
