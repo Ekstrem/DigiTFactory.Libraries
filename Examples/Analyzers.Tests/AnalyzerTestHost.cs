@@ -29,13 +29,16 @@ public interface IProbe { }
 public sealed class ProbeModel { }
 ";
 
-    public static async Task<ImmutableArray<Diagnostic>> RunAsync(string source, DiagnosticAnalyzer analyzer)
+    public static async Task<ImmutableArray<Diagnostic>> RunAsync(
+        string source,
+        DiagnosticAnalyzer analyzer,
+        string assemblyName = "Probe.Domain")
     {
         var references = ((string)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")!)
             .Split(Path.PathSeparator)
             .Select(path => MetadataReference.CreateFromFile(path));
         var compilation = CSharpCompilation.Create(
-            "Probe.Domain",
+            assemblyName,
             new[] { CSharpSyntaxTree.ParseText(Stubs), CSharpSyntaxTree.ParseText(source) },
             references,
             new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
