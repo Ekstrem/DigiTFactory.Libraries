@@ -43,8 +43,8 @@ namespace DigiTFactory.Libraries.Analyzers.Testing
 
             var hasWebApplicationFactory = ctx.Compilation.SyntaxTrees
                 .SelectMany(t => t.GetRoot().DescendantNodes())
-                .OfType<IdentifierNameSyntax>()
-                .Any(id => id.Identifier.ValueText == "WebApplicationFactory");
+                .OfType<SimpleNameSyntax>()
+                .Any(name => name.Identifier.ValueText == "WebApplicationFactory");
 
             if (!hasWebApplicationFactory)
             {
