@@ -1,12 +1,15 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
+using Microsoft.CodeAnalysis;
 
 namespace DigiTFactory.Libraries.Analyzers.Testing
 {
-    /// <summary>QG-706/707 применяются только к service-owned {Context}.IntegrationTests.</summary>
+    /// <summary>QG-706/707 применяются только к service-owned BC-{X}/src/{X}.IntegrationTests.</summary>
     internal static class TestAssemblyScope
     {
-        internal static bool IsServiceLocalIntegrationTests(string assemblyName)
+        internal static bool IsServiceLocalIntegrationTests(
+            string assemblyName, IEnumerable<SyntaxTree> syntaxTrees)
         {
             const string suffix = ".IntegrationTests";
             if (string.IsNullOrEmpty(assemblyName)
@@ -14,13 +17,20 @@ namespace DigiTFactory.Libraries.Analyzers.Testing
                 return false;
 
             var context = assemblyName.Substring(0, assemblyName.Length - suffix.Length);
-            if (context.Length == 0
-                || context.StartsWith("Contract", StringComparison.Ordinal)
-                || context.StartsWith("E2E", StringComparison.Ordinal))
+            if (context.Length == 0 || !context.All(char.IsLetterOrDigit))
                 return false;
 
-            // Один сегмент — имя владельца BC. ContractClientJournal/E2E выше не являются таким владельцем.
-            return context.All(char.IsLetterOrDigit);
+            // ADR-028: тест сервиса живёт в папке его BC. Consumer-pair имеет имя пары,
+            // поэтому не совпадает с BC и не должен доказывать чужой API/projection.
+            var expected = "/BC-" + context + "/src/" + assemblyName + "/";
+            return syntaxTrees.Any(tree =>
+            {
+                var path = tree.FilePath;
+                if (string.IsNullOrEmpty(path))
+                    return false;
+                var normalized = "/" + path.Replace('\\', '/').TrimStart('/');
+                return normalized.IndexOf(expected, StringComparison.Ordinal) >= 0;
+            });
         }
     }
 }

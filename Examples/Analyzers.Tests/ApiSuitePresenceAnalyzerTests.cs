@@ -68,5 +68,6 @@ public sealed class ApiTests
     }
 
     private static Task<System.Collections.Immutable.ImmutableArray<Microsoft.CodeAnalysis.Diagnostic>> RunAsync(string source)
-        => AnalyzerTestHost.RunAsync(source, new ApiSuitePresenceAnalyzer(), "Probe.IntegrationTests");
+        => AnalyzerTestHost.RunAsync(source, new ApiSuitePresenceAnalyzer(), "Probe.IntegrationTests",
+            "6-msa/BC-Probe/src/Probe.IntegrationTests/Probe.IntegrationTests.csproj");
 }

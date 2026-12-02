@@ -22,8 +22,8 @@
 | <a id="qg-702"></a>QG-702 | Каждый бизнес-метод агрегата и каждый инвариант покрыт тестом (happy + отказ); `*.Domain.Tests` обязан содержать оба coverage-gate | `AggregateCoverage.Verify<T>()` + `VerifyInvariants()` + анализатор QG702 | 🔴 | отклонение Journal | применён |
 | <a id="qg-704"></a>QG-704 | Реально выполняемый full lifecycle: Manual + Garmin, Command → Event Store → replay → projection → Query на настоящей СУБД | CI/integration gate | 🔴 | ACO5.5 reference | шаблон |
 | <a id="qg-705"></a>QG-705 | Событие имеет ID записи и однозначную новую версию; первая фабрика не даёт `Guid.Empty`; новая версия = `Command.Version`, acted-on версия сохраняется | contract test | 🔴 | ACO5.5 reference + QG-312 | шаблон |
-| <a id="qg-706"></a>QG-706 | Service-owned `{Context}.IntegrationTests`: self-hosted API suite, каждый command/query endpoint — happy + негатив; consumer contract/E2E вне scope | анализатор QG706 (наличие WebApplicationFactory + service-owned scope) | 🔴 | сравнение тестов BE (DS/ACO) | применён; scope 0.3.3 |
-| <a id="qg-707"></a>QG-707 | Service-owned `{Context}.IntegrationTests`: проекции владельца — идемпотентность, rebuild == incremental, stale/version-conflict; consumer contract/E2E без своей проекции вне scope | анализатор QG707 + `ProjectionCoverage.Verify*` + service-owned scope | 🔴 | сравнение тестов BE (DS/ACO) | применён; scope 0.3.3 |
+| <a id="qg-706"></a>QG-706 | Service-owned `BC-{Context}/src/{Context}.IntegrationTests`: self-hosted API suite, каждый command/query endpoint — happy + негатив; consumer contract/E2E вне scope | анализатор QG706 (WebApplicationFactory + канонический путь BC) | 🔴 | сравнение тестов BE (DS/ACO) | применён; scope 0.3.4 |
+| <a id="qg-707"></a>QG-707 | Service-owned `BC-{Context}/src/{Context}.IntegrationTests`: проекции владельца — идемпотентность, rebuild == incremental, stale/version-conflict; consumer contract/E2E без своей проекции вне scope | анализатор QG707 + `ProjectionCoverage.Verify*` + канонический путь BC | 🔴 | сравнение тестов BE (DS/ACO) | применён; scope 0.3.4 |
 | <a id="qg-708"></a>QG-708 | Миграции накатываются на чистую БД + read-model материализуется на реальном PostgreSQL (Testcontainers/`XDIARY_TEST_POSTGRES`), не только InMemory | integration gate: `Migrate()` на свежей БД + сквозная проверка read model | 🔴 | BE-118/151 | шаблон |
 | <a id="qg-709"></a>QG-709 | Soft delete: проекция выставляет `DeletedAt` (идемпотентно), List/GetById фильтруют `DeletedAt is null`; история остаётся разрешимой (HistoryStaysResolvable) | contract test + regression | 🔴 | BE-147 + Journal soft-delete | шаблон |
 
@@ -121,6 +121,10 @@ QG616 срабатывает только на доказанный semantic-п�
 ### Как надо: scope QG-706/707 принадлежит владельцу сервиса
 
 `Journal.IntegrationTests` обязан доказывать API-suite Journal и поведение собственных проекций.
+Service-owned сборка определяется структурно, а не списком имён: имя должно быть
+`{Context}.IntegrationTests`, а её путь — `BC-{Context}/src/{Context}.IntegrationTests`. Поэтому
+`AnalyticsPrivacy`, `PartnersCatalog`, `SomaticDaily`, `PortabilityGateway` и другие пары не входят в scope,
+независимо от выбранного имени.
 `ContractClientJournal.IntegrationTests` проверяет только потребляемый контракт, а `E2E.IntegrationTests` —
 сквозной сценарий: они не получают тривиальные `WebApplicationFactory`/`Verify*` ради зелёного и не
 подавляют правила. Consumer `*.ApiTests` также не входит в scope этих двух анализаторов.

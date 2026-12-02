@@ -36,7 +36,7 @@ namespace DigiTFactory.Libraries.Analyzers.Testing
         private static void AnalyzeCompilation(CompilationAnalysisContext ctx)
         {
             var assemblyName = ctx.Compilation.AssemblyName ?? string.Empty;
-            if (!TestAssemblyScope.IsServiceLocalIntegrationTests(assemblyName))
+            if (!TestAssemblyScope.IsServiceLocalIntegrationTests(assemblyName, ctx.Compilation.SyntaxTrees))
             {
                 return;
             }
