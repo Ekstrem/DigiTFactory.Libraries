@@ -16,7 +16,7 @@
 
 | Пакет | Версия | Описание |
 |-------|--------|----------|
-| `DigiTFactory.Libraries.SeedWorks` | 0.9.5 | Тактические паттерны DDD: интерфейсы, монады, инварианты |
+| `DigiTFactory.Libraries.SeedWorks` | 0.10.0 | Тактические паттерны DDD: интерфейсы, монады, инварианты, типизированный AggregateOperation |
 
 ### Command Side (Event Store)
 

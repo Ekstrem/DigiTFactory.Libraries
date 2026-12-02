@@ -42,7 +42,9 @@ namespace DigiTFactory.Libraries.SeedWorks.TacticalPatterns
                 var failedData = BusinessOperationData<TBoundedContext, IAnemicModel<TBoundedContext>>
                     .Commit<TBoundedContext, IAnemicModel<TBoundedContext>>(model, model);
 
-                return new AggregateResultException<TBoundedContext, IAnemicModel<TBoundedContext>>(failedData);
+                return new AggregateResultException<TBoundedContext, IAnemicModel<TBoundedContext>>(
+                    failedData,
+                    new FailedModelValidationSpecification<TBoundedContext>(_validator.Name));
             }
 
             var operationData = BusinessOperationData<TBoundedContext, IAnemicModel<TBoundedContext>>

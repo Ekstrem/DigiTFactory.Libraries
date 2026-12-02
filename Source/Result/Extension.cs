@@ -1,7 +1,7 @@
-﻿using System.Linq;
+using System;
+using System.Linq;
 using DigiTFactory.Libraries.SeedWorks.Definition;
 using DigiTFactory.Libraries.SeedWorks.Invariants;
-using DigiTFactory.Libraries.SeedWorks.Monads;
 using DigiTFactory.Libraries.SeedWorks.TacticalPatterns;
 
 namespace DigiTFactory.Libraries.SeedWorks.Result
@@ -14,31 +14,21 @@ namespace DigiTFactory.Libraries.SeedWorks.Result
             where TModel : IAnemicModel<TBoundedContext>
             where TBoundedContext : IBoundedContext
         {
-            var invalid = specifications
-                .Where(f => f.GetType().GetInterfaces()
-                    .Contains(typeof(IBusinessOperationAssertion<TBoundedContext, TModel>)))
-                .ToArray()
-                .PipeTo(asserts =>
-                    new AggregateResultException<TBoundedContext, TModel>(businessOperationData, asserts));
-            if (invalid.Result == DomainOperationResultEnum.Exception)
-            {
-                return invalid;
-            }
-            
-            var exception = specifications
-                .Where(f => f.GetType().GetInterfaces()
-                    .Contains(typeof(IBusinessOperationValidator<TBoundedContext, TModel>)))
-                .Cast<IBusinessOperationValidator<TBoundedContext, TModel>>()
-                .ToArray()
-                .PipeTo(asserts =>
-                    new AggregateResultWithWarnings<TBoundedContext, TModel>(businessOperationData, asserts));
+            if (specifications == null || specifications.Length == 0)
+                throw new ArgumentException(
+                    "ValidateCommand without specifications is obsolete; use AggregateOperation with explicit WithoutValidation (QG-017/QG-018)",
+                    nameof(specifications));
 
-            if (exception.Result == DomainOperationResultEnum.WithWarnings)
-            {
-                return exception;
-            }
+            var validators = specifications
+                .OfType<IBusinessOperationValidator<TBoundedContext, TModel>>().ToArray();
+            var assertions = specifications
+                .OfType<IBusinessOperationAssertion<TBoundedContext, TModel>>().ToArray();
+            if (validators.Length + assertions.Length != specifications.Length)
+                throw new ArgumentException(
+                    "Every specification must be a command validator or a state assertion",
+                    nameof(specifications));
 
-            return new AggregateResultSuccess<TBoundedContext, TModel>(businessOperationData);
+            return AggregateResultFactory.Create(businessOperationData, validators, assertions);
         }
     }
 }

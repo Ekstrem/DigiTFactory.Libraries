@@ -13,7 +13,7 @@
 | <a id="qg-109"></a>QG-109 | `AggregateProvider` инжектит только библиотечные зависимости | анализатор QG109 | 🔴 | статья 7 | применён |
 | <a id="qg-110"></a>QG-110 | Команда использует `GetAggregateWithCompletionAsync` + `await completion` | анализатор QG110 | 🟠 | SeedWorks 0.7.0 | применён |
 | <a id="qg-111"></a>QG-111 | Durable publish: `HandleAsync` ожидается до возврата `PublishAsync`, `completion` завершается после durable-записи | анализатор + regression | 🔴 | BE-145/148 | применён |
-| <a id="qg-112"></a>QG-112 | В событийный конвейер допускается только `IPublishableAggregateResult`; `Success`/`WithWarnings` публикуемы, `Exception` — нет; cast/reflection для обхода запрещены | анализатор QG112 + типы публикации | 🔴 | владелец + @DR 2026-12-01 | целевой API |
+| <a id="qg-112"></a>QG-112 | В событийный конвейер допускается только `IPublishableAggregateResult`; `Success`/`WithWarnings` публикуемы, `Exception` — нет; cast/reflection для обхода запрещены | анализатор QG112 + типы публикации | 🔴 | владелец + @DR 2026-12-01 | API SeedWorks 0.10.0; анализатор ожидает |
 
 ### Как надо: BusAdapter
 
@@ -38,7 +38,7 @@ public sealed class ChatEventStoreHandler : IAsyncDomainEventHandler<IChat>
 
 ### Как надо: публикуемый результат
 
-Целевой типовой контракт:
+Контракт SeedWorks 0.10.0:
 
 ```csharp
 public interface IPublishableAggregateResult<TBC, TModel>

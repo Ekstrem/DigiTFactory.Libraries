@@ -9,9 +9,32 @@ on:
       - .github/workflows/**
       - Analyzers.Domain/**
       - Analyzers.DomainServices/**
+      - Examples/Hive.Employee/**
+      - Examples/Hive.Employee.Tests/**
+  pull_request:
+    paths:
+      - Source/**
+      - .github/workflows/seedworks.yml
+      - Analyzers.Domain/**
+      - Analyzers.DomainServices/**
+      - Examples/Hive.Employee/**
+      - Examples/Hive.Employee.Tests/**
 
 jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: 8.0.x
+    - name: SeedWorks regression tests
+      run: dotnet test Examples/Hive.Employee.Tests/DigiTFactory.Libraries.Employee.Tests.csproj --configuration Release
+
   build:
+    needs: test
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
 
     # OIDC-токен для NuGet Trusted Publishing (короткоживущий ключ вместо NUORG)

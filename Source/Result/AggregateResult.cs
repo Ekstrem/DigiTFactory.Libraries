@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using DigiTFactory.Libraries.SeedWorks.Definition;
@@ -27,7 +28,13 @@ namespace DigiTFactory.Libraries.SeedWorks.Result
         /// Событие предметной области.
         /// </summary>
         public IDomainEvent<TBoundedContext> Event 
-            => new DomainEvent<TBoundedContext>(
+        {
+            get
+            {
+                if (Result == DomainOperationResultEnum.Exception)
+                    throw new InvalidOperationException(
+                        "An Exception result has no publishable event (QG-021/QG-112)");
+                return new DomainEvent<TBoundedContext>(
                 _businessOperationData.Aggregate.Id,
                 _businessOperationData.Aggregate.Version,
                 CommandToAggregate.Commit(
@@ -39,6 +46,8 @@ namespace DigiTFactory.Libraries.SeedWorks.Result
                 _boundedContext,
                 Result,
                 Reason?.FirstOrDefault() ?? string.Empty);
+            }
+        }
 
         /// <summary>
         /// Данные бизнес операции.
