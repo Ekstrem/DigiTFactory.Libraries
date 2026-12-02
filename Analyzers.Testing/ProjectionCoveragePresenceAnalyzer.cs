@@ -8,8 +8,8 @@ using Microsoft.CodeAnalysis.Diagnostics;
 namespace DigiTFactory.Libraries.Analyzers.Testing
 {
     /// <summary>
-    /// QG-707: *.IntegrationTests обязан вызывать ProjectionCoverage.VerifyRebuildEquivalence
-    /// и VerifyIdempotency (поведенческие проверки проекций).
+    /// QG-707: service-owned {Context}.IntegrationTests обязан вызывать ProjectionCoverage.VerifyRebuildEquivalence
+    /// и VerifyIdempotency. Consumer contract/E2E без собственной проекции вне scope.
     /// </summary>
     [DiagnosticAnalyzer(LanguageNames.CSharp)]
     public sealed class ProjectionCoveragePresenceAnalyzer : DiagnosticAnalyzer
@@ -36,7 +36,7 @@ namespace DigiTFactory.Libraries.Analyzers.Testing
         private static void AnalyzeCompilation(CompilationAnalysisContext ctx)
         {
             var assemblyName = ctx.Compilation.AssemblyName ?? string.Empty;
-            if (!assemblyName.EndsWith(".IntegrationTests"))
+            if (!TestAssemblyScope.IsServiceLocalIntegrationTests(assemblyName))
             {
                 return;
             }

@@ -8,8 +8,8 @@ using Microsoft.CodeAnalysis.Diagnostics;
 namespace DigiTFactory.Libraries.Analyzers.Testing
 {
     /// <summary>
-    /// QG-706: *.IntegrationTests обязан содержать self-hosted API suite
-    /// (минимум один WebApplicationFactory-тест). Проверяется наличие, а не поведение.
+    /// QG-706: service-owned {Context}.IntegrationTests обязан содержать self-hosted API suite
+    /// (минимум один WebApplicationFactory-тест). Contract/E2E и consumer ApiTests вне scope.
     /// </summary>
     [DiagnosticAnalyzer(LanguageNames.CSharp)]
     public sealed class ApiSuitePresenceAnalyzer : DiagnosticAnalyzer
@@ -36,7 +36,7 @@ namespace DigiTFactory.Libraries.Analyzers.Testing
         private static void AnalyzeCompilation(CompilationAnalysisContext ctx)
         {
             var assemblyName = ctx.Compilation.AssemblyName ?? string.Empty;
-            if (!assemblyName.EndsWith(".IntegrationTests"))
+            if (!TestAssemblyScope.IsServiceLocalIntegrationTests(assemblyName))
             {
                 return;
             }

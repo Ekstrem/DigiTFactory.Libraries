@@ -53,7 +53,7 @@
 | `DigiTFactory.Libraries.Analyzers.Storage` | 0.2.1 | QG-301..311 |
 | `DigiTFactory.Libraries.Analyzers.CrossCutting` | 0.5.0 | QG-602/603/615/616 |
 | `DigiTFactory.Libraries.Analyzers.Resilience` | 0.1.2 | QG-609..614 |
-| `DigiTFactory.Libraries.Analyzers.Testing` | 0.3.2 | QG-701..707 |
+| `DigiTFactory.Libraries.Analyzers.Testing` | 0.3.3 | QG-701..707 |
 
 ### Отказоустойчивость и тестирование
 
