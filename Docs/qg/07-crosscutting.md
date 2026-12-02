@@ -16,6 +16,8 @@
 | <a id="qg-612"></a>QG-612 | Нет sync-over-async (`.Result`/`.Wait()`/`.GetAwaiter().GetResult()`) | анализатор QG612 | 🔴 | статья «partial failure» | применён |
 | <a id="qg-613"></a>QG-613 | Нет самописного retry (цикл + `Sleep`/`Delay`) — только Polly | анализатор QG613 | 🟠 | статья «retry+backoff» | применён |
 | <a id="qg-614"></a>QG-614 | Health-checks: `AddHealthChecks` + `MapHealthChecks`/`UseHealthChecks` | анализатор QG614 | 🟠 | статья «monitor app health» | применён |
+| <a id="qg-615"></a>QG-615 | Один public/internal top-level named type на файл; имя файла — `TypeName.cs`; generated code исключён | анализатор QG615 | 🔴 | Journal `JournalQueries.cs` (XDiary 79887e846) | применён |
+| <a id="qg-616"></a>QG-616 | Метод с материализованной коллекцией принимает `IReadOnlyCollection<T>`/`IReadOnlyList<T>`; `ToList` — на границе вызова | semantic-анализатор QG616 | 🔴 | Journal `ResolveNamesAsync` (XDiary 79887e846) | применён |
 | <a id="qg-701"></a>QG-701 | Имя теста — `Method_When_Should` (виден бизнес-метод и сценарий) | анализатор QG701 | 🟡 | отклонение Journal | применён |
 | <a id="qg-702"></a>QG-702 | Каждый бизнес-метод агрегата и каждый инвариант покрыт тестом (happy + отказ); `*.Domain.Tests` обязан содержать оба coverage-gate | `AggregateCoverage.Verify<T>()` + `VerifyInvariants()` + анализатор QG702 | 🔴 | отклонение Journal | применён |
 | <a id="qg-704"></a>QG-704 | Реально выполняемый full lifecycle: Manual + Garmin, Command → Event Store → replay → projection → Query на настоящей СУБД | CI/integration gate | 🔴 | ACO5.5 reference | шаблон |
@@ -24,6 +26,97 @@
 | <a id="qg-707"></a>QG-707 | Проекции: идемпотентность (повторная доставка), rebuild == incremental, stale/version-conflict не меняет MV | анализатор QG707 + `ProjectionCoverage.Verify*` | 🔴 | сравнение тестов BE (DS/ACO) | применён |
 | <a id="qg-708"></a>QG-708 | Миграции накатываются на чистую БД + read-model материализуется на реальном PostgreSQL (Testcontainers/`XDIARY_TEST_POSTGRES`), не только InMemory | integration gate: `Migrate()` на свежей БД + сквозная проверка read model | 🔴 | BE-118/151 | шаблон |
 | <a id="qg-709"></a>QG-709 | Soft delete: проекция выставляет `DeletedAt` (идемпотентно), List/GetById фильтруют `DeletedAt is null`; история остаётся разрешимой (HistoryStaysResolvable) | contract test + regression | 🔴 | BE-147 + Journal soft-delete | шаблон |
+
+### Как не надо: несколько top-level типов в одном файле (QG-615)
+
+```csharp
+// JournalQueries.cs — две независимые единицы в одном файле.
+public sealed record ListRecordsQuery(Guid ClientId);
+public sealed class ListRecordsHandler { }
+```
+
+### Как надо: один top-level тип на файл (QG-615)
+
+```csharp
+// ListRecordsQuery.cs
+public sealed record ListRecordsQuery(Guid ClientId);
+```
+
+```csharp
+// ListRecordsHandler.cs
+public sealed class ListRecordsHandler { }
+```
+
+Правило одинаково относится к `public` и `internal` классам, record class/record struct, struct,
+interface и enum. Для нескольких типов диагностика выдаётся детерминированно в порядке исходника и
+называет целевой `TypeName.cs`; неверное имя файла одиночного типа тоже является нарушением.
+Вложенные private-типы и top-level `file`-implementation types разрешены и не учитываются.
+Generated code не анализируется. Для `partial` разрешены companion-имена вроде `TypeName.Designer.cs`:
+проверка имени файла отключена, но размещать несколько разных top-level типов в одном partial-файле
+по-прежнему нельзя.
+
+### Как не надо: скрытая материализация внутри helper (QG-616)
+
+```csharp
+public static async Task ResolveNamesAsync(
+    IEnumerable<JournalReadModel> models,
+    IReadRepository<IJournal, PartnersDirectoryReadModel> dir,
+    CancellationToken ct)
+{
+    var list = models.ToList();
+    if (list.Count == 0) return;
+
+    var directory = await dir.GetAllAsync(new Paging(1, int.MaxValue), ct);
+    var byId = directory.ToDictionary(x => x.PartnerId, x => x.Name);
+    foreach (var model in list)
+    {
+        model.PartnersNames = ResolveNames(model, byId);
+    }
+}
+```
+
+`Count` и `foreach` показывают, что контракту нужна уже материализованная коллекция, хотя сигнатура
+обещает принять любой ленивый `IEnumerable<T>`.
+
+### Как надо: материализованный контракт и `ToList` на границе (QG-616)
+
+```csharp
+public static async Task ResolveNamesAsync(
+    IReadOnlyCollection<JournalReadModel> models,
+    IReadRepository<IJournal, PartnersDirectoryReadModel> dir,
+    CancellationToken ct)
+{
+    if (models.Count == 0) return;
+
+    var directory = await dir.GetAllAsync(new Paging(1, int.MaxValue), ct);
+    var byId = directory.ToDictionary(x => x.PartnerId, x => x.Name);
+    foreach (var model in models)
+    {
+        model.PartnersNames = ResolveNames(model, byId);
+    }
+}
+```
+
+Материализация LINQ остаётся в вызывающем коде, до первого `await` helper:
+
+```csharp
+var result = q.ToList(); // один раз материализуем deferred LINQ на границе вызова
+await JournalQueryHelper.ResolveNamesAsync(result, _dir, ct);
+return result;
+```
+
+Такой `ToList` **не запрещён и не удаляется**: он по-прежнему выполняется до `await`, поэтому deferred-
+источник материализуется один раз и не будет повторно перечислен после асинхронного ожидания. Helper
+явно объявляет потребность в `Count` и повторном обходе через `IReadOnlyCollection<T>`; `List<T>` и
+массивы уже реализуют этот интерфейс. При необходимости индексации используйте `IReadOnlyList<T>`.
+
+QG616 срабатывает только на доказанный semantic-паттерн: параметр имеет именно
+`System.Collections.Generic.IEnumerable<T>`, результат прямого `parameter.ToList()` сохранён в локальную
+переменную и используется через `Count`/`Length`/indexer/`foreach` либо в нескольких LINQ-проходах.
+Ленивый однопроходный pipeline, `ToList` в аргументе на границе вызова, возвращаемый snapshot без таких
+использований и осознанная изменяемая копия (`Add`/`Remove`/`Sort` и т.п.) не диагностируются. Правило
+намеренно не отслеживает alias-цепочки, поля и косвенную материализацию — это не общий запрет
+`AsEnumerable`/`ToList`.
 
 ### Как надо: async
 

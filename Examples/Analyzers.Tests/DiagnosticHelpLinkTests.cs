@@ -25,8 +25,8 @@ public sealed class DiagnosticHelpLinkTests
             .ToArray();
         var descriptors = analyzers.SelectMany(analyzer => analyzer.SupportedDiagnostics).ToArray();
 
-        // 51 прежняя диагностика + QG017 + QG023 + QG025 + QG112.
-        Assert.Equal(55, descriptors.Length);
+        // 51 прежняя диагностика + QG017 + QG023 + QG025 + QG112 + QG615 + QG616.
+        Assert.Equal(57, descriptors.Length);
         foreach (var descriptor in descriptors)
         {
             var expected = ExpectedLink(descriptor.Id);

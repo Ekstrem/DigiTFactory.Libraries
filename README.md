@@ -51,7 +51,7 @@
 | `DigiTFactory.Libraries.Analyzers.DomainServices` | 0.6.5 | QG-101..112 |
 | `DigiTFactory.Libraries.Analyzers.Application` | 0.2.1 | QG-201..213 |
 | `DigiTFactory.Libraries.Analyzers.Storage` | 0.2.1 | QG-301..311 |
-| `DigiTFactory.Libraries.Analyzers.CrossCutting` | 0.4.2 | QG-602/603 |
+| `DigiTFactory.Libraries.Analyzers.CrossCutting` | 0.5.0 | QG-602/603/615/616 |
 | `DigiTFactory.Libraries.Analyzers.Resilience` | 0.1.2 | QG-609..614 |
 | `DigiTFactory.Libraries.Analyzers.Testing` | 0.3.2 | QG-701..707 |
 
@@ -180,7 +180,7 @@ public interface IBusinessOperationValidator<TBoundedContext>
 <PackageReference Include="DigiTFactory.Libraries.Analyzers.DomainServices" Version="0.6.5" PrivateAssets="all" />
 <PackageReference Include="DigiTFactory.Libraries.Analyzers.Application" Version="0.2.0" PrivateAssets="all" />
 <PackageReference Include="DigiTFactory.Libraries.Analyzers.Storage" Version="0.2.0" PrivateAssets="all" />
-<PackageReference Include="DigiTFactory.Libraries.Analyzers.CrossCutting" Version="0.4.1" PrivateAssets="all" />
+<PackageReference Include="DigiTFactory.Libraries.Analyzers.CrossCutting" Version="0.5.0" PrivateAssets="all" />
 <PackageReference Include="DigiTFactory.Libraries.Analyzers.Resilience" Version="0.1.1" PrivateAssets="all" />
 <PackageReference Include="DigiTFactory.Libraries.Analyzers.Testing" Version="0.3.0" PrivateAssets="all" />
 ```

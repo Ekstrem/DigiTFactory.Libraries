@@ -127,12 +127,13 @@ public sealed class ProbeModel : DigiTFactory.Libraries.SeedWorks.TacticalPatter
     public static async Task<ImmutableArray<Diagnostic>> RunAsync(
         string source,
         DiagnosticAnalyzer analyzer,
-        string assemblyName = "Probe.Domain")
+        string assemblyName = "Probe.Domain",
+        string filePath = "")
     {
         var references = TrustedPlatformReferences().Append(StubReference.Value);
         var compilation = CSharpCompilation.Create(
             assemblyName,
-            new[] { CSharpSyntaxTree.ParseText(source) },
+            new[] { CSharpSyntaxTree.ParseText(source, path: filePath) },
             references,
             new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
         var errors = compilation.GetDiagnostics()
