@@ -28,7 +28,7 @@ jobs:
     - name: Setup .NET
       uses: actions/setup-dotnet@v4
       with:
-        dotnet-version: 8.0.x
+        dotnet-version: 10.0.x
     - name: SeedWorks regression tests
       run: dotnet test Examples/Hive.Employee.Tests/DigiTFactory.Libraries.Employee.Tests.csproj --configuration Release
     - name: Package boundary selftest
@@ -49,7 +49,7 @@ jobs:
     - name: Setup .NET
       uses: actions/setup-dotnet@v4
       with:
-        dotnet-version: 8.0.x
+        dotnet-version: 10.0.x
       env:
           GITHUB_NUGET_AUTH_TOKEN: ${{secrets.PACK_ACCESS}}
 

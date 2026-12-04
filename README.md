@@ -16,20 +16,20 @@
 
 | Пакет | Версия | Описание |
 |-------|--------|----------|
-| `DigiTFactory.Libraries.SeedWorks` | 0.10.2 | Тактические паттерны DDD: интерфейсы, монады, инварианты, типизированный AggregateOperation |
+| `DigiTFactory.Libraries.SeedWorks` | 1.0.0 | Тактические паттерны DDD: интерфейсы, монады, инварианты, типизированный AggregateOperation |
 
 ### Command Side (Event Store)
 
 | Пакет | Версия | Описание |
 |-------|--------|----------|
-| `DigiTFactory.Libraries.CommandRepository.Postgres` | 0.4.1 | Event Store на PostgreSQL (EF Core) |
+| `DigiTFactory.Libraries.CommandRepository.Postgres` | 1.0.0 | Event Store на PostgreSQL (EF Core) |
 | `DigiTFactory.Libraries.CommandRepository.Mongo` | 0.1.2 | Event Store на MongoDB |
 
 ### Event Bus
 
 | Пакет | Версия | Описание |
 |-------|--------|----------|
-| `DigiTFactory.Libraries.EventBus.InMemory` | 0.2.0 | In-memory шина для dev/тестов |
+| `DigiTFactory.Libraries.EventBus.InMemory` | 1.0.0 | In-memory шина для dev/тестов |
 | `DigiTFactory.Libraries.EventBus.Kafka` | 0.1.1 | Apache Kafka для продакшена |
 | `DigiTFactory.Libraries.EventBus.Postgres` | 0.1.1 | Outbox-паттерн на PostgreSQL |
 
@@ -37,7 +37,7 @@
 
 | Пакет | Версия | Описание |
 |-------|--------|----------|
-| `DigiTFactory.Libraries.ReadRepository.Postgres` | 0.2.2 | Проекции на PostgreSQL (EF Core) |
+| `DigiTFactory.Libraries.ReadRepository.Postgres` | 1.0.0 | Проекции на PostgreSQL (EF Core) |
 | `DigiTFactory.Libraries.ReadRepository.Redis` | 0.1.1 | Кэш проекций на Redis |
 | `DigiTFactory.Libraries.ReadRepository.Scylla` | 0.1.2 | Высокопроизводительные проекции на ScyllaDB |
 
@@ -59,8 +59,10 @@
 
 | Пакет | Версия | Описание |
 |-------|--------|----------|
-| `DigiTFactory.Libraries.CrossCutting` | 0.1.1 | Polly-политики (retry+jitter, circuit-breaker, timeout), resilient HttpClient, health-checks |
+| `DigiTFactory.Libraries.CrossCutting` | 1.0.0 | Polly-политики (retry+jitter, circuit-breaker, timeout), resilient HttpClient, health-checks |
 | `DigiTFactory.Libraries.Testing` | 0.3.0 | Coverage + поведенческие проверки проекций (rebuild==incremental, idempotency) |
+
+> **Миграция на .NET 10 LTS и DTF 1.0.0:** [Docs/migrations/v1-net10.md](Docs/migrations/v1-net10.md) — целевые TFM, пины зависимостей, единственный Obsolete и порядок пилота.
 
 ## Архитектура
 
@@ -160,7 +162,7 @@ public interface IBusinessOperationValidator<TBoundedContext>
 
 ```xml
 <!-- Domain: только SeedWorks -->
-<PackageReference Include="DigiTFactory.Libraries.SeedWorks" Version="0.10.2" />
+<PackageReference Include="DigiTFactory.Libraries.SeedWorks" Version="1.0.0" />
 
 <!-- Api: шина событий (выбрать один) -->
 <PackageReference Include="DigiTFactory.Libraries.EventBus.InMemory" Version="0.2.0" />

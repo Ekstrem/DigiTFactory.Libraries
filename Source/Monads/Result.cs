@@ -63,6 +63,8 @@ namespace DigiTFactory.Libraries.SeedWorks.Monads
 		public static Result<TSuccess, TFailure> Failure(TFailure failure)
 			=> new Result<TSuccess, TFailure>(failure);
 
+		/// <summary>Неявное преобразование в Task; заменяется явным Task.FromResult.</summary>
+		[Obsolete("Use Task.FromResult(result) instead of the implicit conversion to Task<Result<TSuccess, TFailure>>. Migrate before removal: https://github.com/Ekstrem/DigiTFactory.Libraries/blob/master/Docs/migrations/v1-net10.md#monads")]
 		public static implicit operator Task<Result<TSuccess, TFailure>>(Result<TSuccess, TFailure> result)
 			=> Task.FromResult(result);
 
