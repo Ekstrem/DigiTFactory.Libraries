@@ -32,6 +32,8 @@ jobs:
         dotnet-version: 10.0.x
     - name: SeedWorks regression tests
       run: dotnet test Examples/Hive.Employee.Tests/DigiTFactory.Libraries.Employee.Tests.csproj --configuration Release
+    - name: ValueObject serialization tests
+      run: dotnet test Examples/ValueObjectSerialization.Tests/DigiTFactory.Libraries.ValueObjectSerialization.Tests.csproj --configuration Release
     - name: Package boundary selftest
       run: python3 tools/check_library_package.py --selftest
 
