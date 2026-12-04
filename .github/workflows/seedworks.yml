@@ -11,6 +11,7 @@ on:
       - Analyzers.DomainServices/**
       - Examples/Hive.Employee/**
       - Examples/Hive.Employee.Tests/**
+      - Examples/ValueObjectSerialization.Tests/**
   pull_request:
     paths:
       - Source/**

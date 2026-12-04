@@ -6,6 +6,7 @@ on:
       - master
     paths:
       - EventBus.InMemory/**
+      - Examples/EventBus.InMemory.Tests/**
       - .github/workflows/eventbus-inmemory.yml
 
 jobs:
@@ -17,12 +18,15 @@ jobs:
     - name: Setup .NET
       uses: actions/setup-dotnet@v4
       with:
-        dotnet-version: 8.0.x
+        dotnet-version: 10.0.x
       env:
           GITHUB_NUGET_AUTH_TOKEN: ${{secrets.PACK_ACCESS}}
 
     - name: Build with dotnet
       run: dotnet build EventBus.InMemory/DigiTFactory.Libraries.EventBus.InMemory.csproj --configuration Release
+
+    - name: EventBus regression tests
+      run: dotnet test Examples/EventBus.InMemory.Tests/DigiTFactory.Libraries.EventBus.InMemory.Tests.csproj --configuration Release
 
     - name: Project pack
       run: dotnet pack EventBus.InMemory/DigiTFactory.Libraries.EventBus.InMemory.csproj --configuration Release --no-build --output bin/nupkgs

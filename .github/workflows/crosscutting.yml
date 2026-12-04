@@ -6,6 +6,7 @@ on:
       - master
     paths:
       - CrossCutting/**
+      - Examples/CrossCutting.Tests/**
       - .github/workflows/crosscutting.yml
   workflow_dispatch:
 
@@ -18,12 +19,15 @@ jobs:
     - name: Setup .NET
       uses: actions/setup-dotnet@v4
       with:
-        dotnet-version: 8.0.x
+        dotnet-version: 10.0.x
       env:
         GITHUB_NUGET_AUTH_TOKEN: ${{secrets.PACK_ACCESS}}
 
     - name: Build with dotnet
       run: dotnet build CrossCutting/DigiTFactory.Libraries.CrossCutting.csproj --configuration Release
+
+    - name: CrossCutting behavior tests
+      run: dotnet test Examples/CrossCutting.Tests/DigiTFactory.Libraries.CrossCutting.Tests.csproj --configuration Release
 
     - name: Project pack
       run: dotnet pack CrossCutting/DigiTFactory.Libraries.CrossCutting.csproj --configuration Release --no-build --output bin/nupkgs

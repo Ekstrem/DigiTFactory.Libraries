@@ -20,7 +20,8 @@ Analyzer-пакеты остаются `netstandard2.0` и сохраняют н
 
 ## Базовые зависимости
 
-- EF Core / Microsoft.Extensions / System.Collections.Immutable: `10.0.15`;
+- EF Core / Microsoft.Extensions: `10.0.15`;
+- `System.Collections.Immutable` и `System.Text.Json` на net10.0 — встроенные, без отдельного PackageReference;
 - Npgsql и Npgsql EF: `10.0.4`;
 - Microsoft.Extensions.Http.Resilience: `10.11.1`;
 - Microsoft.NET.Test.Sdk: `18.12.0`;
