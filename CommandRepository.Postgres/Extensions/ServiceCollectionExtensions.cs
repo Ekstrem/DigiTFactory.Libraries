@@ -7,6 +7,7 @@ using DigiTFactory.Libraries.SeedWorks.TacticalPatterns;
 using DigiTFactory.Libraries.SeedWorks.TacticalPatterns.Repository;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using Npgsql.EntityFrameworkCore.PostgreSQL.Infrastructure;
 
 namespace DigiTFactory.Libraries.CommandRepository.Postgres.Extensions
 {
@@ -24,11 +25,13 @@ namespace DigiTFactory.Libraries.CommandRepository.Postgres.Extensions
         /// <param name="services">Коллекция сервисов.</param>
         /// <param name="connectionString">Строка подключения к PostgreSQL.</param>
         /// <param name="configureOptions">Настройки Event Store (стратегия, интервал snapshot, схема).</param>
+        /// <param name="configureNpgsql">Настройки Npgsql потребителя: migrations assembly, retry и другие provider-опции.</param>
         /// <returns>Коллекция сервисов.</returns>
         public static IServiceCollection AddEventStorePostgres<TBoundedContext, TAnemicModel>(
             this IServiceCollection services,
             string connectionString,
-            Action<EventStoreOptions>? configureOptions = null)
+            Action<EventStoreOptions>? configureOptions = null,
+            Action<NpgsqlDbContextOptionsBuilder>? configureNpgsql = null)
             where TBoundedContext : IBoundedContext
             where TAnemicModel : IAnemicModel<TBoundedContext>
         {
@@ -39,7 +42,10 @@ namespace DigiTFactory.Libraries.CommandRepository.Postgres.Extensions
 
             services.AddDbContext<EventStoreDbContext>(dbOptions =>
                 dbOptions.UseNpgsql(connectionString, npgsql =>
-                    npgsql.MigrationsAssembly(typeof(EventStoreDbContext).Assembly.GetName().Name)));
+                {
+                    npgsql.MigrationsAssembly(typeof(EventStoreDbContext).Assembly.GetName().Name);
+                    configureNpgsql?.Invoke(npgsql);
+                }));
             switch (options.Strategy)
             {
                 case EventStoreStrategy.FullEventSourcing:

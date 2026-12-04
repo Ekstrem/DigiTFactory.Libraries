@@ -8,7 +8,7 @@
 |---|---:|---|
 | SeedWorks | 1.0.0 | `netstandard2.1;net10.0` |
 | EventBus.InMemory | 1.0.0 | `net10.0` |
-| CommandRepository.Postgres | 1.0.0 | `net10.0` |
+| CommandRepository.Postgres | 1.0.1 | `net10.0` |
 | ReadRepository.Postgres | 1.0.0 | `net10.0` |
 | CrossCutting | 1.0.0 | `net10.0` |
 
@@ -54,6 +54,23 @@ Task<Result<TSuccess, TFailure>> task = Task.FromResult(result);
 У них нет настоящего BCL-аналога. Нельзя заменять их на `Nullable<T>`, ASP.NET `IResult`, `Task<T>`,
 `ValueTask<T>` или `Lazy<T>`: это меняет failure/cancellation/eagerness/null-семантику. Для `TaskResult`
 отдельно важны callback-исключения и отмена; поверхностная замена на `Task<T>` некорректна.
+
+### CommandRepository: migrations assembly потребителя (1.0.1)
+
+Не используй порядок `AddDbContext` и ручной `AddSingleton<DbContextOptions<EventStoreDbContext>>` как обход.
+В 1.0.0 `AddEventStorePostgres` жёстко задавал migrations assembly самой библиотеки; 1.0.1 добавляет штатный
+provider-настройщик и сохраняет прежний default при его отсутствии:
+
+```csharp
+builder.Services.AddEventStorePostgres<IJournal, IJournalAnemicModel>(
+    connectionString,
+    configureOptions: null,
+    configureNpgsql: npgsql => npgsql
+        .MigrationsAssembly("Journal.Storage")
+        .EnableRetryOnFailure());
+```
+
+ReadRepository.Postgres уже вычисляет migrations assembly из `TDbContext` и такого workaround не требует.
 
 ## Намеренно вне стабильной 1.0.0
 

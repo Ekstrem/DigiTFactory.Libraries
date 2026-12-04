@@ -22,7 +22,7 @@
 
 | Пакет | Версия | Описание |
 |-------|--------|----------|
-| `DigiTFactory.Libraries.CommandRepository.Postgres` | 1.0.0 | Event Store на PostgreSQL (EF Core) |
+| `DigiTFactory.Libraries.CommandRepository.Postgres` | 1.0.1 | Event Store на PostgreSQL (EF Core) |
 | `DigiTFactory.Libraries.CommandRepository.Mongo` | 0.1.2 | Event Store на MongoDB |
 
 ### Event Bus
