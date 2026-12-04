@@ -11,28 +11,37 @@ namespace DigiTFactory.Libraries.CommandRepository.Postgres.Tests;
 public sealed class EventStoreRebuildServiceTests
 {
     [Fact]
-    public async Task Rebuild_WhenEventsExist_ShouldProjectInVersionOrder()
+    public async Task Rebuild_PostgreSQL_WhenEventsExist_ProjectsInVersionOrder()
     {
-        var id = Guid.NewGuid();
-        await using var db = new EventStoreDbContext(
-            new DbContextOptionsBuilder<EventStoreDbContext>()
-                .UseInMemoryDatabase(Guid.NewGuid().ToString())
-                .Options,
-            new EventStoreOptions());
+        var schema = PostgresTestDatabase.NewSchemaName("rebuild");
+        await PostgresTestDatabase.ResetSchemaAsync(schema);
 
-        db.Events.AddRange(
-            NewEvent(id, 3),
-            NewEvent(id, 1),
-            NewEvent(id, 2));
-        await db.SaveChangesAsync();
+        try
+        {
+            var id = Guid.NewGuid();
+            await using var db = new RebuildEventStoreDbContext(
+                PostgresTestDatabase.CreateOptions(),
+                new EventStoreOptions { SchemaName = schema });
+            await db.Database.EnsureCreatedAsync();
 
-        var projector = new RecordingProjector();
-        var rebuild = new EventStoreRebuildService<TestContext>(
-            db, projector, NullLogger<EventStoreRebuildService<TestContext>>.Instance);
+            db.Events.AddRange(
+                NewEvent(id, 3),
+                NewEvent(id, 1),
+                NewEvent(id, 2));
+            await db.SaveChangesAsync();
 
-        await rebuild.RebuildAsync();
+            var projector = new RecordingProjector();
+            var rebuild = new EventStoreRebuildService<TestContext>(
+                db, projector, NullLogger<EventStoreRebuildService<TestContext>>.Instance);
 
-        Assert.Equal(new long[] { 1, 2, 3 }, projector.Versions);
+            await rebuild.RebuildAsync();
+
+            Assert.Equal(new long[] { 1, 2, 3 }, projector.Versions);
+        }
+        finally
+        {
+            await PostgresTestDatabase.DropSchemaAsync(schema);
+        }
     }
 
     private static DomainEventEntry NewEvent(Guid id, long version)
@@ -41,11 +50,23 @@ public sealed class EventStoreRebuildServiceTests
             Id = id,
             Version = version,
             CorrelationToken = Guid.NewGuid(),
-            BoundedContext = "Test",
-            CommandName = "Test",
+            BoundedContext = "PostgreSQL smoke",
+            CommandName = "Rebuild",
+            SubjectName = "integration-test",
             ChangedValueObjectsJson = "{}",
-            Result = "Success"
+            Result = "Success",
+            CreatedAt = DateTime.UtcNow
         };
+
+    private sealed class RebuildEventStoreDbContext : EventStoreDbContext
+    {
+        internal RebuildEventStoreDbContext(
+            DbContextOptions<EventStoreDbContext> options,
+            EventStoreOptions storeOptions)
+            : base(options, storeOptions)
+        {
+        }
+    }
 
     private sealed class TestContext : IBoundedContext { }
 
