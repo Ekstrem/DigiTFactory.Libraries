@@ -165,14 +165,14 @@ public interface IBusinessOperationValidator<TBoundedContext>
 <PackageReference Include="DigiTFactory.Libraries.SeedWorks" Version="1.0.0" />
 
 <!-- Api: шина событий (выбрать один) -->
-<PackageReference Include="DigiTFactory.Libraries.EventBus.InMemory" Version="0.2.0" />
+<PackageReference Include="DigiTFactory.Libraries.EventBus.InMemory" Version="1.0.0" />
 
 <!-- Storage: Event Store + Read Store (выбрать по профилю) -->
-<PackageReference Include="DigiTFactory.Libraries.CommandRepository.Postgres" Version="0.4.0" />
-<PackageReference Include="DigiTFactory.Libraries.ReadRepository.Postgres" Version="0.2.2" />
+<PackageReference Include="DigiTFactory.Libraries.CommandRepository.Postgres" Version="1.0.1" />
+<PackageReference Include="DigiTFactory.Libraries.ReadRepository.Postgres" Version="1.0.0" />
 
 <!-- Отказоустойчивость: Polly + resilient HttpClient + health-checks -->
-<PackageReference Include="DigiTFactory.Libraries.CrossCutting" Version="0.1.1" />
+<PackageReference Include="DigiTFactory.Libraries.CrossCutting" Version="1.0.0" />
 
 <!-- Тесты: coverage-assertion (в тест-проект) -->
 <PackageReference Include="DigiTFactory.Libraries.Testing" Version="0.3.0" />
@@ -180,11 +180,11 @@ public interface IBusinessOperationValidator<TBoundedContext>
 <!-- Качество: анализаторы QG-метода (в каждый проект, PrivateAssets=all) -->
 <PackageReference Include="DigiTFactory.Libraries.Analyzers.Domain" Version="0.8.2" PrivateAssets="all" />
 <PackageReference Include="DigiTFactory.Libraries.Analyzers.DomainServices" Version="0.6.5" PrivateAssets="all" />
-<PackageReference Include="DigiTFactory.Libraries.Analyzers.Application" Version="0.2.0" PrivateAssets="all" />
-<PackageReference Include="DigiTFactory.Libraries.Analyzers.Storage" Version="0.2.0" PrivateAssets="all" />
+<PackageReference Include="DigiTFactory.Libraries.Analyzers.Application" Version="0.2.1" PrivateAssets="all" />
+<PackageReference Include="DigiTFactory.Libraries.Analyzers.Storage" Version="0.2.1" PrivateAssets="all" />
 <PackageReference Include="DigiTFactory.Libraries.Analyzers.CrossCutting" Version="0.5.0" PrivateAssets="all" />
-<PackageReference Include="DigiTFactory.Libraries.Analyzers.Resilience" Version="0.1.1" PrivateAssets="all" />
-<PackageReference Include="DigiTFactory.Libraries.Analyzers.Testing" Version="0.3.0" PrivateAssets="all" />
+<PackageReference Include="DigiTFactory.Libraries.Analyzers.Resilience" Version="0.1.2" PrivateAssets="all" />
+<PackageReference Include="DigiTFactory.Libraries.Analyzers.Testing" Version="0.3.4" PrivateAssets="all" />
 ```
 
 ### Граф зависимостей микросервиса
