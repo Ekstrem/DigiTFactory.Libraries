@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using System.Text.Json;
 using DigiTFactory.Libraries.SeedWorks.Definition;
 using DigiTFactory.Libraries.SeedWorks.Events;
@@ -28,7 +29,13 @@ namespace DigiTFactory.Libraries.EventBus.Kafka
                 CommandName = domainEvent.Command.CommandName,
                 SubjectName = domainEvent.Command.SubjectName,
                 CommandVersion = domainEvent.Command.Version,
-                ChangedValueObjectsJson = JsonSerializer.Serialize(domainEvent.ChangedValueObjects, JsonOptions),
+                // Сериализуем каждый VO по runtime-типу: прямой Serialize(IDictionary<string, IValueObject>)
+                // теряет все свойства и записывает {}. Внешний envelope и строковое поле не меняются.
+                ChangedValueObjectsJson = JsonSerializer.Serialize(
+                    domainEvent.ChangedValueObjects.ToDictionary(
+                        pair => pair.Key,
+                        pair => JsonSerializer.SerializeToElement(pair.Value, pair.Value.GetType(), JsonOptions)),
+                    JsonOptions),
                 Result = domainEvent.Result.ToString(),
                 Reason = domainEvent.Reason ?? string.Empty,
                 CreatedAt = DateTime.UtcNow

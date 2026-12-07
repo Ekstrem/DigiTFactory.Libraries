@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using System.Text.Json;
 using DigiTFactory.Libraries.SeedWorks.Definition;
 using DigiTFactory.Libraries.SeedWorks.Events;
@@ -28,7 +29,12 @@ namespace DigiTFactory.Libraries.EventBus.Postgres
                 CommandName = domainEvent.Command.CommandName,
                 SubjectName = domainEvent.Command.SubjectName,
                 CommandVersion = domainEvent.Command.Version,
-                ChangedValueObjectsJson = JsonSerializer.Serialize(domainEvent.ChangedValueObjects, JsonOptions),
+                // Сохраняем runtime-тип каждого VO вместо потери свойств интерфейсной коллекции.
+                ChangedValueObjectsJson = JsonSerializer.Serialize(
+                    domainEvent.ChangedValueObjects.ToDictionary(
+                        pair => pair.Key,
+                        pair => JsonSerializer.SerializeToElement(pair.Value, pair.Value.GetType(), JsonOptions)),
+                    JsonOptions),
                 Result = domainEvent.Result.ToString(),
                 Reason = domainEvent.Reason ?? string.Empty,
                 CreatedAt = DateTime.UtcNow
