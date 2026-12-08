@@ -11,12 +11,12 @@
 | <a id="qg-407"></a>QG-407 | HTTP-статусы: `200` (Success/Warnings), `400` (Exception), `404`, `401` | сверка контроллера | 🟠 | command-api ref |  |
 | <a id="qg-408"></a>QG-408 | JWT-авторизация + health check (`/health`) | grep `AddAuthentication(JwtBearer` + `AddHealthChecks` | 🟠 | BC-Journal |  |
 | <a id="qg-409"></a>QG-409 | `DeploymentRole` условная регистрация (Command/Event/Query/All) | grep `DeploymentRole` | 🟠 | статья 10 |  |
-| <a id="qg-410"></a>QG-410 | Контроллеры — `CommandController` и `QueryController`; `/api/command` (POST/PUT/DELETE) и `/api/query` (GET); дополнительные контроллеры только `Internal*Controller` | анализатор QG410 | 🔴 | решение владельца 2026-12-08; CEQRS load balancing | анализатор 0.1.0; regression 100/100 |
+| <a id="qg-410"></a>QG-410 | Контроллеры — `CommandController` и `QueryController`; `/api/command` (POST) и `/api/query` (GET); дополнительные контроллеры только `Internal*Controller` | анализатор QG410 | 🔴 | решение владельца 2026-12-08; CEQRS load balancing | анализатор 0.1.0; regression 100/100 |
 
 ### Как надо: CommandController + QueryController
 
 ```csharp
-// Команды — POST/PUT/DELETE
+// Команды — POST
 [ApiController]
 [Route("api/command")]
 public class CommandController : ControllerBase

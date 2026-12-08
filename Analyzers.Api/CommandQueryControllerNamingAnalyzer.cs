@@ -16,7 +16,7 @@ namespace DigiTFactory.Libraries.Analyzers.Api
         private static readonly DiagnosticDescriptor Rule = RuleDescriptor.Create(
             DiagnosticId,
             "Контроллер должен быть CommandController или QueryController",
-            "Контроллер '{0}' не соответствует QG-410: REST-контроллеры именуются CommandController (POST/PUT/DELETE) или QueryController (GET); исключение — Internal*Controller",
+            "Контроллер '{0}' не соответствует QG-410: REST-контроллеры именуются CommandController (POST) или QueryController (GET); исключение — Internal*Controller",
             "DigiTFactory",
             DiagnosticSeverity.Error,
             isEnabledByDefault: true);
