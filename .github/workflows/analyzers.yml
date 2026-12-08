@@ -13,6 +13,7 @@ on:
       - 'Analyzers.Application/**'
       - 'Analyzers.Resilience/**'
       - 'Analyzers.Testing/**'
+      - 'Analyzers.Api/**'
       - 'Examples/Analyzers.Tests/**'
       - .github/workflows/analyzers.yml
   pull_request:
@@ -25,6 +26,7 @@ on:
       - 'Analyzers.Application/**'
       - 'Analyzers.Resilience/**'
       - 'Analyzers.Testing/**'
+      - 'Analyzers.Api/**'
       - 'Examples/Analyzers.Tests/**'
       - .github/workflows/analyzers.yml
   workflow_dispatch:
@@ -60,6 +62,7 @@ jobs:
           - Analyzers.Application/DigiTFactory.Libraries.Analyzers.Application.csproj
           - Analyzers.Resilience/DigiTFactory.Libraries.Analyzers.Resilience.csproj
           - Analyzers.Testing/DigiTFactory.Libraries.Analyzers.Testing.csproj
+          - Analyzers.Api/DigiTFactory.Libraries.Analyzers.Api.csproj
 
     steps:
     - uses: actions/checkout@v4

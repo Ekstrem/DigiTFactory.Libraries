@@ -134,6 +134,15 @@ public sealed class ProbeModel : DigiTFactory.Libraries.SeedWorks.TacticalPatter
         string filePath = "")
     {
         var references = TrustedPlatformReferences().Append(StubReference.Value);
+        if (analyzer is DigiTFactory.Libraries.Analyzers.Api.CommandQueryControllerNamingAnalyzer)
+        {
+            // Консольный test host не включает ASP.NET Core shared framework в TPA;
+            // для QG-410 нужны реальные ControllerBase/ApiControllerAttribute.
+            var mvcCore = typeof(object).Assembly.Location
+                .Replace("Microsoft.NETCore.App", "Microsoft.AspNetCore.App")
+                .Replace("System.Private.CoreLib.dll", "Microsoft.AspNetCore.Mvc.Core.dll");
+            references = references.Append(MetadataReference.CreateFromFile(mvcCore));
+        }
         var compilation = CSharpCompilation.Create(
             assemblyName,
             new[] { CSharpSyntaxTree.ParseText(source, path: filePath) },
