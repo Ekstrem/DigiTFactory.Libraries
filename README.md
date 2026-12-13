@@ -55,6 +55,7 @@
 | `DigiTFactory.Libraries.Analyzers.CrossCutting` | 0.5.0 | QG-602/603/615/616 |
 | `DigiTFactory.Libraries.Analyzers.Resilience` | 0.1.2 | QG-609..614 |
 | `DigiTFactory.Libraries.Analyzers.Testing` | 0.3.4 | QG-701..707 |
+| `DigiTFactory.Libraries.Analyzers.Master` | 0.1.0 | Все QG-анализаторы одним bundle + QG-619 context identity |
 
 ### Отказоустойчивость и тестирование
 
@@ -178,7 +179,10 @@ public interface IBusinessOperationValidator<TBoundedContext>
 <!-- Тесты: coverage-assertion (в тест-проект) -->
 <PackageReference Include="DigiTFactory.Libraries.Testing" Version="0.3.0" />
 
-<!-- Качество: анализаторы QG-метода (в каждый проект, PrivateAssets=all) -->
+<!-- Один master-пакет вместо набора Analyzers.* (содержит все QG-анализаторы + QG-619) -->
+<PackageReference Include="DigiTFactory.Libraries.Analyzers.Master" Version="0.1.0" PrivateAssets="all" />
+
+<!-- Качество: отдельные анализаторы QG-метода (в каждый проект, PrivateAssets=all) -->
 <PackageReference Include="DigiTFactory.Libraries.Analyzers.Domain" Version="0.8.2" PrivateAssets="all" />
 <PackageReference Include="DigiTFactory.Libraries.Analyzers.DomainServices" Version="0.6.5" PrivateAssets="all" />
 <PackageReference Include="DigiTFactory.Libraries.Analyzers.Application" Version="0.2.1" PrivateAssets="all" />

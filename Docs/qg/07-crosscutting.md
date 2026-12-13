@@ -20,6 +20,7 @@
 | <a id="qg-616"></a>QG-616 | Метод с материализованной коллекцией принимает `IReadOnlyCollection<T>`/`IReadOnlyList<T>`; `ToList` — на границе вызова | semantic-анализатор QG616 | 🔴 | Journal `ResolveNamesAsync` (XDiary 79887e846) | применён |
 | <a id="qg-617"></a>QG-617 | Не-analyzer пакет не содержит `analyzers/**`; QG подключаются явными `Analyzers.* PackageReference`, а не через DLL внутри SeedWorks/Storage | `tools/check_library_package.py` в pack/publish CI | 🔴 | подмена версии QG через SeedWorks 0.10.1 | применён |
 | <a id="qg-618"></a>QG-618 | Один микросервис = один ограниченный контекст; обязательные слои `{Context}.{Api, Application, Domain, DomainServices, InternalContracts, Storage, Domain.Tests, IntegrationTests}` присутствуют | `structure.yaml` + `check_structure.py` (исполняемая копия в корне сервиса) | 🔴 | решение владельца 2026-12-13 | шаблон |
+| <a id="qg-619"></a>QG-619 | Маркер `I{Context} : IBoundedContext` соответствует `BC-{Context}/src/{Context}.*`; имя маркера и каталог/assembly не расходятся | анализатор QG619 в `Analyzers.Master` | 🔴 | решение владельца 2026-12-13 | master 0.1.0 |
 | <a id="qg-701"></a>QG-701 | Имя теста — `Method_When_Should` (виден бизнес-метод и сценарий) | анализатор QG701 | 🟡 | отклонение Journal | применён |
 | <a id="qg-702"></a>QG-702 | Каждый бизнес-метод агрегата и каждый инвариант покрыт тестом (happy + отказ); `*.Domain.Tests` обязан содержать оба coverage-gate | `AggregateCoverage.Verify<T>()` + `VerifyInvariants()` + анализатор QG702 | 🔴 | отклонение Journal | применён |
 | <a id="qg-704"></a>QG-704 | Реально выполняемый full lifecycle: Manual + Garmin, Command → Event Store → replay → projection → Query на настоящей СУБД | CI/integration gate | 🔴 | ACO5.5 reference | шаблон |
@@ -145,6 +146,18 @@ Service-owned сборка определяется структурно, а н�
 
 Пакет библиотеки содержит только собственную DLL; QG подключаются явно и версионируются независимо.
 `python3 tools/check_library_package.py "bin/nupkgs/*.nupkg"` падает, если в nupkg появился `analyzers/**`.
+
+### Как надо: маркер контекста соответствует микросервису (QG-619)
+
+```csharp
+// 6-msa/BC-Journal/src/Journal.Domain/IJournal.cs
+public interface IJournal : IBoundedContext { }
+```
+
+Для `BC-{Context}/src/{Context}.*` маркер обязан называться `I{Context}`: `BC-Journal` → `IJournal`,
+`BC-Privacy` → `IPrivacy`. Если проект перенесли в другой `BC-*` или переименовали assembly,
+маркер не должен молча остаться прежним. QG-619 проверяется `Analyzers.Master`; QG-618
+(все слои и один контекст) остаётся solution/CI-гейтом `structure.yaml`.
 
 ### Как надо: async
 

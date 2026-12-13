@@ -26,6 +26,7 @@
     <ProjectReference Include="..\..\Analyzers.Resilience\DigiTFactory.Libraries.Analyzers.Resilience.csproj" />
     <ProjectReference Include="..\..\Analyzers.Testing\DigiTFactory.Libraries.Analyzers.Testing.csproj" />
     <ProjectReference Include="..\..\Analyzers.Api\DigiTFactory.Libraries.Analyzers.Api.csproj" />
+    <ProjectReference Include="..\..\Analyzers.Master\DigiTFactory.Libraries.Analyzers.Master.csproj" />
   </ItemGroup>
 
 </Project>

@@ -1,0 +1,55 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <RootNamespace>DigiTFactory.Libraries.Analyzers.Master</RootNamespace>
+    <AssemblyName>DigiTFactory.Libraries.Analyzers.Master</AssemblyName>
+    <PackageId>DigiTFactory.Libraries.Analyzers.Master</PackageId>
+    <Version>0.1.0</Version>
+    <Description>Master Roslyn analyzer bundle for DigiTFactory EDM: all QG analyzers plus QG-619 context identity.</Description>
+    <IsPackable>true</IsPackable>
+    <DevelopmentDependency>true</DevelopmentDependency>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
+    <NoWarn>$(NoWarn);RS2008;1591</NoWarn>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="4.5.0" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Analyzers.Api\DigiTFactory.Libraries.Analyzers.Api.csproj" ReferenceOutputAssembly="false" PrivateAssets="all" />
+    <ProjectReference Include="..\Analyzers.Application\DigiTFactory.Libraries.Analyzers.Application.csproj" ReferenceOutputAssembly="false" PrivateAssets="all" />
+    <ProjectReference Include="..\Analyzers.CrossCutting\DigiTFactory.Libraries.Analyzers.CrossCutting.csproj" ReferenceOutputAssembly="false" PrivateAssets="all" />
+    <ProjectReference Include="..\Analyzers.Domain\DigiTFactory.Libraries.Analyzers.Domain.csproj" ReferenceOutputAssembly="false" PrivateAssets="all" />
+    <ProjectReference Include="..\Analyzers.DomainServices\DigiTFactory.Libraries.Analyzers.DomainServices.csproj" ReferenceOutputAssembly="false" PrivateAssets="all" />
+    <ProjectReference Include="..\Analyzers.Resilience\DigiTFactory.Libraries.Analyzers.Resilience.csproj" ReferenceOutputAssembly="false" PrivateAssets="all" />
+    <ProjectReference Include="..\Analyzers.Storage\DigiTFactory.Libraries.Analyzers.Storage.csproj" ReferenceOutputAssembly="false" PrivateAssets="all" />
+    <ProjectReference Include="..\Analyzers.Testing\DigiTFactory.Libraries.Analyzers.Testing.csproj" ReferenceOutputAssembly="false" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="$(OutputPath)\$(AssemblyName).dll" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
+    <None Include="$(OutputPath)\$(AssemblyName).xml" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
+    <None Include="..\Analyzers.Api\bin\$(Configuration)\netstandard2.0\DigiTFactory.Libraries.Analyzers.Api.dll" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
+    <None Include="..\Analyzers.Api\bin\$(Configuration)\netstandard2.0\DigiTFactory.Libraries.Analyzers.Api.xml" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
+    <None Include="..\Analyzers.Application\bin\$(Configuration)\netstandard2.0\DigiTFactory.Libraries.Analyzers.Application.dll" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
+    <None Include="..\Analyzers.Application\bin\$(Configuration)\netstandard2.0\DigiTFactory.Libraries.Analyzers.Application.xml" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
+    <None Include="..\Analyzers.CrossCutting\bin\$(Configuration)\netstandard2.0\DigiTFactory.Libraries.Analyzers.CrossCutting.dll" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
+    <None Include="..\Analyzers.CrossCutting\bin\$(Configuration)\netstandard2.0\DigiTFactory.Libraries.Analyzers.CrossCutting.xml" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
+    <None Include="..\Analyzers.Domain\bin\$(Configuration)\netstandard2.0\DigiTFactory.Libraries.Analyzers.Domain.dll" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
+    <None Include="..\Analyzers.Domain\bin\$(Configuration)\netstandard2.0\DigiTFactory.Libraries.Analyzers.Domain.xml" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
+    <None Include="..\Analyzers.DomainServices\bin\$(Configuration)\netstandard2.0\DigiTFactory.Libraries.Analyzers.DomainServices.dll" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
+    <None Include="..\Analyzers.DomainServices\bin\$(Configuration)\netstandard2.0\DigiTFactory.Libraries.Analyzers.DomainServices.xml" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
+    <None Include="..\Analyzers.Resilience\bin\$(Configuration)\netstandard2.0\DigiTFactory.Libraries.Analyzers.Resilience.dll" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
+    <None Include="..\Analyzers.Resilience\bin\$(Configuration)\netstandard2.0\DigiTFactory.Libraries.Analyzers.Resilience.xml" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
+    <None Include="..\Analyzers.Storage\bin\$(Configuration)\netstandard2.0\DigiTFactory.Libraries.Analyzers.Storage.dll" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
+    <None Include="..\Analyzers.Storage\bin\$(Configuration)\netstandard2.0\DigiTFactory.Libraries.Analyzers.Storage.xml" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
+    <None Include="..\Analyzers.Testing\bin\$(Configuration)\netstandard2.0\DigiTFactory.Libraries.Analyzers.Testing.dll" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
+    <None Include="..\Analyzers.Testing\bin\$(Configuration)\netstandard2.0\DigiTFactory.Libraries.Analyzers.Testing.xml" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
+  </ItemGroup>
+</Project>
