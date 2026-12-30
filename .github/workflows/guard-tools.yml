@@ -1,0 +1,49 @@
+name: guard-tools
+
+# PDR-054 (LoopMaker): tooling-lint в advisory/blocking по .github/tooling-lint.json.
+# Ищет новые самодельные скрипты вне разрешённых путей, у которых нет
+# блока «Инструменты» в PR и записи candidate/accepted в общем реестре.
+# Семантику проверяет @TM; линтер только фиксирует факт/полноту декларации.
+#
+# Workflow намеренно без paths-фильтра: проверка нужна для любого PR.
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tooling-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Tooling lint selftest
+        run: python tools/check_paths.py --tooling-selftest
+
+      - name: Fetch shared tools registry (best effort)
+        continue-on-error: true
+        run: |
+          curl -fsSL --retry 3 --connect-timeout 10 \
+            https://raw.githubusercontent.com/Ekstrem/LoopMaker/main/ToolsRegistry/registry.json \
+            -o "$RUNNER_TEMP/tools-registry.json"
+
+      - name: Tooling lint (PDR-054)
+        env:
+          TOOLING_PR_BODY: ${{ github.event.pull_request.body }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          base="${BASE_SHA:-$(git merge-base "origin/${{ github.event.repository.default_branch }}" HEAD)}"
+          python tools/check_paths.py --tooling \
+            --config .github/tooling-lint.json \
+            --range "${base}..HEAD" \
+            --registry "$RUNNER_TEMP/tools-registry.json"
