@@ -1,0 +1,8 @@
+{
+  "_comment": "PDR-054 tooling-lint: читает общий ToolsRegistry из LoopMaker; не заменяет loop.config проекта.",
+  "project": "DigiTFactory",
+  "tooling_lint": "advisory",
+  "tooling_allowed_paths": [
+    "tools/*"
+  ]
+}
